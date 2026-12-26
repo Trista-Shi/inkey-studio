@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>音乐流派漫游 & 轻创作台 — SONIC ATLAS & JAM STUDIO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>着调 InKey — 逛遍 45 种曲风，随便按都不会跑调</title>
   <style>
     /* ==========================================================================
        1. 8 套唱片厂牌级编辑部视觉主题 (Record-Label Editorial Themes)
@@ -147,14 +144,14 @@
     html, body {
       width: 100%; height: 100vh; overflow: hidden;
       background-color: var(--bg); color: var(--ink);
-      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
       transition: background-color 0.5s ease, color 0.4s ease;
       -webkit-font-smoothing: antialiased;
     }
     body { display: flex; flex-direction: column; }
 
-    .font-serif { font-family: 'Noto Serif SC', Georgia, serif; }
-    .font-mono { font-family: 'Space Mono', ui-monospace, monospace; }
+    .font-serif { font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif; }
+    .font-mono { font-family: 'SFMono-Regular', 'Menlo', 'Monaco', Consolas, ui-monospace, monospace; }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -177,8 +174,13 @@
       background: var(--ink); color: var(--bg); letter-spacing: 0.04em;
     }
     .brand-title {
-      font-family: 'Noto Serif SC', serif; font-size: 0.98rem; font-weight: 700;
-      white-space: nowrap;
+      font-family: 'Songti SC', 'Noto Serif SC', Georgia, serif; font-size: 1.04rem; font-weight: 700;
+      white-space: nowrap; display: inline-flex; align-items: baseline; gap: 5px;
+    }
+    .brand-en {
+      font-family: 'SFMono-Regular', 'Menlo', ui-monospace, monospace;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--accent);
     }
 
     .top-center {
@@ -667,8 +669,8 @@
   <!-- 顶部编辑部工具栏 -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">SONIC ATLAS &amp; JAM STUDIO</span>
-      <h1 class="brand-title">音乐流派漫游 &amp; 轻创作台</h1>
+      <span class="brand-badge">INKEY</span>
+      <h1 class="brand-title">着调 <span class="brand-en">InKey</span></h1>
     </div>
 
     <!-- 4 维听感 Y 轴 -->
@@ -716,7 +718,7 @@
 
       <!-- 新手引导悬浮条 -->
       <div class="onboard-chip" id="onboardChip">
-        <span>👆 点击任意流派节点，打开专属调音台开始即时轻创作</span>
+        <span>👆 逛遍 45 种曲风 · 怎么按都不跑调 — 点击任意节点即刻开玩</span>
         <button id="dismissOnboard" style="border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:700;">✕</button>
       </div>
 
@@ -771,7 +773,7 @@
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div>
-          <div class="kicker" style="margin-bottom:2px;"><span>SONIC KNOB LAB</span></div>
+          <div class="kicker" style="margin-bottom:2px;"><span>INKEY · SONIC KNOB LAB</span></div>
           <h2 class="font-serif" style="font-size:1.35rem;">听感密码实验室：4个旋钮听懂所有曲风</h2>
           <p style="font-size:0.77rem;color:var(--muted);margin-top:4px;line-height:1.55;">
             不用背乐理！点开下面 4 组 A/B 声音小实验，直接用耳朵感受<strong>节拍松紧、空间远近、音色脾气、和声情绪</strong>这四个旋钮怎么变出千变万化的音乐风格。
