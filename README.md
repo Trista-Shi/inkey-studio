@@ -1,9 +1,9 @@
-# 音乐流派漫游 & 轻创作台
+# 着调 InKey
 
 一张探索音乐流派起源与联系的互动地图，也是一间可以试听风格、调节声音并创作旋律的轻创作台。
 
 ## 开始体验
-[打开音乐流派漫游 & 轻创作台](https://trista-shi.github.io/sonic-atlas-jam-studio/)
+[打开着调 InKey](https://trista-shi.github.io/inkey-studio/)
 
 在地图上点选感兴趣的流派，打开流派档案，了解它的起源和特点。
 
