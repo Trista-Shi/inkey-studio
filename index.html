@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音乐流派漫游 & 轻创作台 — SONIC ATLAS & JAM STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. 8 套唱片厂牌级编辑部视觉主题 (Record-Label Editorial Themes)
+       ========================================================================== */
+    :root,
+    body[data-theme="ecm"] {
+      --bg: #F4F0E6;
+      --surface: rgba(250, 247, 240, 0.92);
+      --surface-2: rgba(232, 226, 212, 0.78);
+      --ink: #1F2421;
+      --muted: #65635B;
+      --accent: #3B5B53;
+      --accent-soft: rgba(59, 91, 83, 0.14);
+      --accent-2: #B86B4B;
+      --border: rgba(31, 36, 33, 0.14);
+      --border-strong: rgba(31, 36, 33, 0.28);
+      --node-bg: rgba(250, 247, 240, 0.92);
+      --node-stroke: #FAF7F0;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+    }
+
+    body[data-theme="bluenote"] {
+      --bg: #131B2E;
+      --surface: rgba(18, 26, 44, 0.94);
+      --surface-2: rgba(30, 42, 68, 0.82);
+      --ink: #F3EBD8;
+      --muted: #9BAAC4;
+      --accent: #E09F3E;
+      --accent-soft: rgba(224, 159, 62, 0.18);
+      --accent-2: #4EA8DE;
+      --border: rgba(243, 235, 216, 0.14);
+      --border-strong: rgba(243, 235, 216, 0.28);
+      --node-bg: rgba(19, 27, 46, 0.90);
+      --node-stroke: #131B2E;
+      --shadow: 0 14px 36px rgba(4, 8, 18, 0.48);
+    }
+
+    body[data-theme="4ad"] {
+      --bg: #231E29;
+      --surface: rgba(36, 31, 44, 0.94);
+      --surface-2: rgba(54, 46, 66, 0.80);
+      --ink: #F0EAF4;
+      --muted: #B2A6C0;
+      --accent: #D69FB0;
+      --accent-soft: rgba(214, 159, 176, 0.20);
+      --accent-2: #9E8FB2;
+      --border: rgba(240, 234, 244, 0.14);
+      --border-strong: rgba(240, 234, 244, 0.28);
+      --node-bg: rgba(35, 30, 41, 0.90);
+      --node-stroke: #231E29;
+      --shadow: 0 14px 36px rgba(10, 8, 16, 0.50);
+    }
+
+    body[data-theme="bauhaus"] {
+      --bg: #ECEAE4;
+      --surface: rgba(246, 244, 239, 0.94);
+      --surface-2: rgba(224, 221, 213, 0.82);
+      --ink: #181818;
+      --muted: #5C5B57;
+      --accent: #D93829;
+      --accent-soft: rgba(217, 56, 41, 0.14);
+      --accent-2: #1D56A8;
+      --border: rgba(24, 24, 24, 0.16);
+      --border-strong: rgba(24, 24, 24, 0.34);
+      --node-bg: rgba(246, 244, 239, 0.94);
+      --node-stroke: #ECEAE4;
+      --shadow: 0 10px 28px rgba(24, 24, 24, 0.09);
+    }
+
+    body[data-theme="motown70s"] {
+      --bg: #F5E9D6;
+      --surface: rgba(251, 242, 227, 0.94);
+      --surface-2: rgba(235, 218, 192, 0.80);
+      --ink: #2A1E17;
+      --muted: #705849;
+      --accent: #D9622B;
+      --accent-soft: rgba(217, 98, 43, 0.15);
+      --accent-2: #D49B27;
+      --border: rgba(42, 30, 23, 0.15);
+      --border-strong: rgba(42, 30, 23, 0.30);
+      --node-bg: rgba(251, 242, 227, 0.92);
+      --node-stroke: #F5E9D6;
+      --shadow: 0 10px 28px rgba(42, 30, 23, 0.09);
+    }
+
+    body[data-theme="tokyo80s"] {
+      --bg: #1D3549;
+      --surface: rgba(27, 50, 69, 0.93);
+      --surface-2: rgba(42, 74, 99, 0.80);
+      --ink: #FAF2EB;
+      --muted: #A9C4D6;
+      --accent: #E86F68;
+      --accent-soft: rgba(232, 111, 104, 0.20);
+      --accent-2: #48BFE3;
+      --border: rgba(250, 242, 235, 0.16);
+      --border-strong: rgba(250, 242, 235, 0.32);
+      --node-bg: rgba(29, 53, 73, 0.90);
+      --node-stroke: #1D3549;
+      --shadow: 0 14px 36px rgba(8, 18, 28, 0.45);
+    }
+
+    body[data-theme="warp"] {
+      --bg: #1A1D21;
+      --surface: rgba(28, 31, 36, 0.94);
+      --surface-2: rgba(42, 47, 54, 0.82);
+      --ink: #E8ECEF;
+      --muted: #939CA6;
+      --accent: #A3E635;
+      --accent-soft: rgba(163, 230, 53, 0.16);
+      --accent-2: #38BDF8;
+      --border: rgba(232, 236, 239, 0.14);
+      --border-strong: rgba(232, 236, 239, 0.28);
+      --node-bg: rgba(26, 29, 33, 0.90);
+      --node-stroke: #1A1D21;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+    }
+
+    body[data-theme="hyper"] {
+      --bg: #F8F7FA;
+      --surface: rgba(253, 252, 255, 0.95);
+      --surface-2: rgba(236, 233, 245, 0.82);
+      --ink: #181426;
+      --muted: #625C7A;
+      --accent: #E11D8F;
+      --accent-soft: rgba(225, 29, 143, 0.14);
+      --accent-2: #3B5BFF;
+      --border: rgba(24, 20, 38, 0.14);
+      --border-strong: rgba(24, 20, 38, 0.28);
+      --node-bg: rgba(253, 252, 255, 0.94);
+      --node-stroke: #F8F7FA;
+      --shadow: 0 10px 28px rgba(24, 20, 38, 0.08);
+    }
+
+    /* ==========================================================================
+       2. 全局布局：全视口 Flex Column + 绝不遮挡的 Split-Pane 工作区
+       ========================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100vh; overflow: hidden;
+      background-color: var(--bg); color: var(--ink);
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.5s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; }
+
+    .font-serif { font-family: 'Noto Serif SC', Georgia, serif; }
+    .font-mono { font-family: 'Space Mono', ui-monospace, monospace; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* 顶部编辑部工具栏 */
+    .topbar {
+      height: 54px; flex: 0 0 54px; z-index: 40;
+      background: var(--surface);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 10px;
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand-badge {
+      font-family: 'Space Mono', monospace; font-size: 0.64rem; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px;
+      background: var(--ink); color: var(--bg); letter-spacing: 0.04em;
+    }
+    .brand-title {
+      font-family: 'Noto Serif SC', serif; font-size: 0.98rem; font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .top-center {
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .top-center::-webkit-scrollbar { display: none; }
+
+    .axis-group {
+      display: inline-flex; background: var(--surface-2);
+      padding: 3px; border-radius: 8px; border: 1px solid var(--border); gap: 2px;
+      flex-shrink: 0;
+    }
+    .axis-btn {
+      padding: 4px 8px; border-radius: 6px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.7rem; font-weight: 500;
+      cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 0.2s;
+    }
+    .axis-btn:hover { color: var(--ink); }
+    .axis-btn.active {
+      background: var(--surface); color: var(--ink); font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-pill {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      font-size: 0.7rem; font-weight: 500; cursor: pointer;
+      white-space: nowrap; font-family: inherit; transition: all 0.18s;
+    }
+    .btn-pill:hover { border-color: var(--border-strong); }
+    .btn-pill.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .btn-lab {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent);
+      background: var(--accent); color: #FFF; font-size: 0.71rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    body[data-theme="warp"] .btn-lab { color: #111; }
+    .btn-lab:hover { filter: brightness(1.08); }
+
+    .route-select {
+      padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.7rem;
+      font-family: inherit; cursor: pointer; outline: none; max-width: 145px;
+    }
+
+    .search-wrap { position: relative; }
+    .search-input {
+      width: 132px; padding: 5px 9px 5px 25px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 0.71rem; font-family: inherit; outline: none; transition: width 0.2s, border-color 0.2s;
+    }
+    .search-input:focus { width: 170px; border-color: var(--accent); }
+    .search-ico {
+      position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+      width: 12px; height: 12px; color: var(--muted); pointer-events: none;
+    }
+    .search-drop {
+      position: absolute; top: calc(100% + 6px); right: 0; width: 248px; max-height: 260px;
+      overflow-y: auto; background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: var(--shadow);
+      display: none; z-index: 60;
+    }
+    .search-drop.open { display: block; }
+    .search-item {
+      width: 100%; padding: 8px 11px; border: none; border-bottom: 1px solid var(--border);
+      background: transparent; color: var(--ink); text-align: left; font-size: 0.74rem;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-family: inherit;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--accent-soft); }
+
+    /* 主分栏工作区 */
+    .workspace {
+      flex: 1 1 auto; display: flex; min-height: 0; width: 100%;
+      position: relative; overflow: hidden;
+    }
+
+    #map-stage {
+      flex: 1 1 auto; min-width: 0; min-height: 0;
+      position: relative; overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #map-stage:active { cursor: grabbing; }
+
+    #bg-art-canvas, #mapCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    #bg-art-canvas { z-index: 1; pointer-events: none; }
+    #mapCanvas { z-index: 2; }
+
+    /* 右侧停靠式流派轻创作台 (绝不遮挡地图的真 Flex 成员) */
+    #inspector-panel {
+      width: 0; flex: 0 0 0; opacity: 0;
+      border-left: 0 solid var(--border-strong);
+      background: var(--surface);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      overflow: hidden; pointer-events: none;
+      display: flex; flex-direction: column;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease, background-color 0.45s ease;
+    }
+    body.dock-open #inspector-panel {
+      width: 450px; flex: 0 0 450px; opacity: 1;
+      border-left-width: 1px; pointer-events: auto;
+    }
+    @media (max-width: 1200px) and (min-width: 920px) {
+      body.dock-open #inspector-panel { width: 420px; flex: 0 0 420px; }
+    }
+    @media (max-width: 919px) {
+      .workspace { flex-direction: column; }
+      #inspector-panel {
+        width: 100%; height: 0; flex: 0 0 0;
+        border-left: none; border-top: 0 solid var(--border-strong);
+        transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    flex-basis 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      }
+      body.dock-open #map-stage { flex: 0 0 42%; }
+      body.dock-open #inspector-panel {
+        width: 100%; height: 58%; flex: 0 0 58%; opacity: 1;
+        border-top-width: 1px; pointer-events: auto;
+      }
+    }
+
+    /* ==========================================================================
+       3. 地图舞台 HUD (新手提示、极点标、家族筛选、导览条、缩略雷达)
+       ========================================================================== */
+    .onboard-chip {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 14; background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--accent); border-radius: 99px;
+      padding: 6px 14px; font-size: 0.74rem; font-weight: 600; color: var(--ink);
+      box-shadow: var(--shadow); display: flex; align-items: center; gap: 8px;
+      white-space: nowrap; transition: opacity 0.3s ease;
+    }
+    .onboard-chip.hidden { opacity: 0; pointer-events: none; }
+
+    .y-pole-badge {
+      position: absolute; left: 14px; z-index: 10; pointer-events: none;
+      background: var(--surface); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 9px; font-size: 0.69rem; font-weight: 600; color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    #yPoleTop { top: 14px; }
+    #yPoleBottom { bottom: 68px; }
+
+    .legend-hud {
+      position: absolute; left: 14px; bottom: 14px; z-index: 12;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
+      box-shadow: var(--shadow); max-width: calc(100% - 230px);
+    }
+    .fam-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px; border-radius: 99px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 0.68rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: all 0.16s;
+    }
+    .fam-chip:hover { color: var(--ink); background: var(--surface-2); }
+    .fam-chip.active { background: var(--ink); color: var(--bg); }
+    .fam-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .map-hint {
+      font-size: 0.64rem; color: var(--muted); padding-left: 7px; margin-left: 3px;
+      border-left: 1px solid var(--border); white-space: nowrap;
+    }
+
+    .nav-hud {
+      position: absolute; right: 14px; bottom: 14px; z-index: 12;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .minimap-box {
+      position: relative; width: 176px; height: 106px; border-radius: 10px;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+      overflow: hidden; cursor: crosshair;
+    }
+    #minimapCanvas { width: 100%; height: 100%; display: block; }
+    .minimap-label {
+      position: absolute; top: 4px; left: 6px; font-family: 'Space Mono', monospace;
+      font-size: 0.55rem; color: var(--muted); pointer-events: none;
+    }
+    .cam-pill {
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 9px; background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    }
+    .cam-btn {
+      padding: 4px 7px; border-radius: 6px; border: none; background: transparent;
+      color: var(--ink); font-size: 0.68rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .cam-btn:hover { background: var(--surface-2); }
+    .cam-zoom-pct { font-family: 'Space Mono', monospace; font-size: 0.63rem; color: var(--muted); padding: 0 4px; }
+
+    .tour-hud {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 15; background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong); border-radius: 11px; padding: 8px 12px;
+      box-shadow: var(--shadow); display: none; flex-direction: column; gap: 5px;
+      max-width: min(600px, calc(100% - 28px));
+    }
+    .tour-hud.active { display: flex; }
+    .tour-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tour-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .tour-chip {
+      padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 0.68rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .tour-chip.current { background: var(--accent); color: #FFF; border-color: var(--accent); font-weight: 600; }
+    body[data-theme="warp"] .tour-chip.current { color: #111; }
+
+    /* ==========================================================================
+       4. 右侧流派轻创作台 (Teenage Engineering / Dieter Rams 触感美学)
+       ========================================================================== */
+    .dock-sticky {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; flex-direction: column; gap: 9px;
+      flex-shrink: 0;
+    }
+    .dock-top-row { display: flex; align-items: center; gap: 11px; }
+    .vinyl-cover {
+      width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%;
+      overflow: hidden; border: 2px solid var(--border-strong);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .vinyl-cover.spinning { animation: spinVinyl 7s linear infinite; }
+    @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .formula-pill {
+      padding: 6px 10px; border-radius: 8px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      font-size: 0.72rem; font-weight: 600; line-height: 1.45; color: var(--ink);
+    }
+
+    /* 主播控条 */
+    .transport-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .btn-play-main {
+      flex: 1; min-width: 118px; padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--accent); background: var(--accent); color: #FFF;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 3px 10px var(--accent-soft); transition: transform 0.12s, filter 0.15s;
+    }
+    body[data-theme="warp"] .btn-play-main { color: #111; }
+    .btn-play-main:active { transform: scale(0.97); }
+
+    .bpm-stepper {
+      display: inline-flex; align-items: center; background: var(--surface-2);
+      border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden;
+    }
+    .bpm-btn {
+      width: 24px; height: 30px; border: none; background: transparent;
+      color: var(--ink); font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    .bpm-btn:hover { background: var(--accent-soft); }
+    .bpm-val {
+      font-family: 'Space Mono', monospace; font-size: 0.69rem; font-weight: 700;
+      padding: 0 5px; min-width: 58px; text-align: center;
+    }
+
+    .mini-act-btn {
+      height: 30px; padding: 0 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface-2);
+      color: var(--ink); font-size: 0.7rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .mini-act-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .viz-strip {
+      height: 40px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    #dockVizCanvas { width: 100%; height: 100%; display: block; }
+
+    /* 双标签切换器 */
+    .dock-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--surface-2); padding: 3px; border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .dock-tab {
+      padding: 6px 8px; border-radius: 7px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.18s;
+    }
+    .dock-tab.active {
+      background: var(--surface); color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    /* 面板滚动内容区 */
+    .dock-scroll {
+      flex: 1; overflow-y: auto; padding: 12px 14px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .studio-card {
+      padding: 11px 12px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .kicker {
+      font-family: 'Space Mono', monospace; font-size: 0.62rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* 情绪 4 键 */
+    .mood-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .mood-btn {
+      padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-size: 0.73rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-align: left; transition: all 0.16s;
+    }
+    .mood-btn:hover { border-color: var(--accent); }
+    .mood-btn.active {
+      background: var(--accent); color: #FFF; border-color: var(--accent);
+      box-shadow: 0 2px 8px var(--accent-soft);
+    }
+    body[data-theme="warp"] .mood-btn.active { color: #111; }
+
+    /* 分段选择器 (节奏密度 / 主奏配器) */
+    .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .seg-btn {
+      padding: 6px 4px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.71rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-align: center; transition: all 0.16s;
+    }
+    .seg-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .seg-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* 旋律画板 6x16 Sequencer */
+    .melody-mode-tabs {
+      display: inline-flex; background: var(--surface); padding: 2px;
+      border-radius: 7px; border: 1px solid var(--border); gap: 2px;
+    }
+    .mm-tab {
+      padding: 3px 8px; border-radius: 5px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.68rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .mm-tab.active { background: var(--accent); color: #FFF; }
+    body[data-theme="warp"] .mm-tab.active { color: #111; }
+
+    .seq-wrap {
+      display: flex; flex-direction: column; gap: 3px; user-select: none;
+    }
+    .seq-row {
+      display: grid; grid-template-columns: 36px repeat(16, 1fr); gap: 2px; align-items: center;
+    }
+    .seq-lbl {
+      font-family: 'Space Mono', monospace; font-size: 0.58rem; color: var(--muted);
+      text-align: right; padding-right: 4px;
+    }
+    .seq-cell {
+      height: 20px; border-radius: 3px; border: 1px solid var(--border);
+      background: var(--surface); cursor: pointer; transition: background 0.08s, transform 0.08s;
+    }
+    .seq-cell.beat-alt { background: rgba(128, 128, 128, 0.08); }
+    .seq-cell.on { background: var(--accent); border-color: var(--accent); }
+    .seq-cell.playhead { box-shadow: inset 0 0 0 1.5px var(--accent-2); }
+    .seq-cell.on.playhead { filter: brightness(1.25); transform: scale(1.08); }
+
+    .seq-actions { display: flex; gap: 5px; margin-top: 2px; }
+    .seq-act-btn {
+      flex: 1; padding: 5px 6px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-size: 0.69rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .seq-act-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 8键灵感触控乐垫 (A–K) */
+    .pad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .jam-pad {
+      height: 54px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-family: inherit; transition: transform 0.08s, background 0.1s, border-color 0.1s;
+      user-select: none;
+    }
+    .jam-pad:hover { border-color: var(--accent); }
+    .jam-pad.hit {
+      background: var(--accent); color: #FFF; border-color: var(--accent);
+      transform: scale(0.95); box-shadow: 0 0 14px var(--accent-soft);
+    }
+    body[data-theme="warp"] .jam-pad.hit { color: #111; }
+    .pad-key { font-family: 'Space Mono', monospace; font-size: 0.62rem; opacity: 0.7; }
+    .pad-note { font-size: 0.78rem; font-weight: 700; }
+
+    .overdub-btn {
+      width: 100%; padding: 7px 10px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-size: 0.72rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .overdub-btn.recording {
+      border-color: #E11D48; background: rgba(225, 29, 72, 0.14); color: #E11D48;
+      animation: recPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    /* 4轨傻瓜调音台 + 2个氛围滑块 + Filter Drop */
+    .mixer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .ch-strip {
+      padding: 7px 5px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; gap: 6px;
+    }
+    .ch-mute {
+      width: 100%; padding: 3px 2px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink); font-size: 0.68rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .ch-mute.muted { opacity: 0.42; text-decoration: line-through; }
+    .ch-slider { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; }
+    .ch-val { font-family: 'Space Mono', monospace; font-size: 0.58rem; color: var(--muted); }
+
+    .fx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fx-box {
+      padding: 7px 9px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px;
+    }
+    .fx-lbl { display: flex; justify-content: space-between; font-size: 0.69rem; font-weight: 600; }
+
+    .drop-btn {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--accent-2); background: var(--surface);
+      color: var(--ink); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; user-select: none;
+      transition: transform 0.1s, background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .drop-btn.holding {
+      background: var(--accent-2); color: #FFF; transform: scale(0.98);
+      box-shadow: 0 0 18px var(--accent-soft);
+    }
+
+    /* Tab 2: 乐评与谱系档案样式 */
+    .dna-row-top { display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 3px; }
+    .dna-track { height: 6px; border-radius: 99px; background: var(--surface); overflow: hidden; }
+    .dna-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.45s ease; }
+
+    .lineage-card {
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      cursor: pointer; font-family: inherit; transition: border-color 0.16s, transform 0.12s;
+    }
+    .lineage-card:hover { border-color: var(--accent); transform: translateX(2px); }
+
+    /* 原理实验室 Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(10, 12, 18, 0.56);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%; max-width: 860px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 15px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      padding: 20px 22px; color: var(--ink);
+    }
+    .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-card {
+      padding: 13px 14px; border-radius: 11px; background: var(--surface-2);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px;
+    }
+    .ab-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+    .ab-btn {
+      flex: 1; min-width: 115px; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .ab-btn.playing { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    body[data-theme="warp"] .ab-btn.playing { color: #111; }
+  </style>
+</head>
+<body data-theme="ecm">
+
+  <!-- 顶部编辑部工具栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SONIC ATLAS &amp; JAM STUDIO</span>
+      <h1 class="brand-title">音乐流派漫游 &amp; 轻创作台</h1>
+    </div>
+
+    <!-- 4 维听感 Y 轴 -->
+    <div class="top-center">
+      <div class="axis-group" id="axisGroup">
+        <button class="axis-btn active" data-axis="time">节拍驱动</button>
+        <button class="axis-btn" data-axis="texture">音色质地</button>
+        <button class="axis-btn" data-axis="space">空间景深</button>
+        <button class="axis-btn" data-axis="harmony">情绪张力</button>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <button id="openLabBtn" class="btn-lab">🎛️ 4个旋钮听懂曲风</button>
+
+      <select id="routeSelect" class="route-select" aria-label="风格串门路线">
+        <option value="">🗺️ 风格串门路线…</option>
+        <option value="fuzz">01 · 失真与迷雾之路</option>
+        <option value="groove">02 · 黑人律动百年脉络</option>
+        <option value="machine">03 · 机器与舞池进化史</option>
+        <option value="neon">04 · 都市霓虹与深夜浪漫</option>
+        <option value="space">05 · 极简与氛围声学空间</option>
+        <option value="street">06 · 街头节拍宇宙</option>
+      </select>
+
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索 45 个流派..." autocomplete="off" />
+        <div id="searchDrop" class="search-drop"></div>
+      </div>
+
+      <button id="particleModeBtn" class="btn-pill active">粒子：强律动</button>
+      <button id="themeSyncBtn" class="btn-pill active">主题：跟随曲风</button>
+    </div>
+  </header>
+
+  <!-- 绝不遮挡的 Flex Split-Pane 工作区 -->
+  <div class="workspace">
+    <!-- 左侧主地图舞台 -->
+    <main id="map-stage">
+      <canvas id="bg-art-canvas"></canvas>
+      <canvas id="mapCanvas"></canvas>
+
+      <!-- 新手引导悬浮条 -->
+      <div class="onboard-chip" id="onboardChip">
+        <span>👆 点击任意流派节点，打开专属调音台开始即时轻创作</span>
+        <button id="dismissOnboard" style="border:none;background:transparent;color:var(--muted);cursor:pointer;font-weight:700;">✕</button>
+      </div>
+
+      <div class="y-pole-badge" id="yPoleTop">▲ 律动舞池 / 精准驱动</div>
+      <div class="y-pole-badge" id="yPoleBottom">▼ 氛围漂浮 / 自由摇摆</div>
+
+      <!-- 专题导览条 (含自动漫游) -->
+      <div class="tour-hud" id="tourHud">
+        <div class="tour-top">
+          <div>
+            <span class="font-mono" style="font-size:0.62rem;color:var(--accent);font-weight:700;">ROUTE</span>
+            <strong id="tourTitle" style="font-size:0.8rem;margin-left:5px;"></strong>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button id="tourAuto" class="btn-pill">▶ 自动漫游</button>
+            <button id="tourPrev" class="btn-pill">←</button>
+            <button id="tourNext" class="btn-pill">→</button>
+            <button id="tourClose" class="btn-pill">✕</button>
+          </div>
+        </div>
+        <div id="tourSteps" class="tour-steps"></div>
+      </div>
+
+      <!-- 左下角 6 大家族图例 -->
+      <div class="legend-hud" id="legendHud"></div>
+
+      <!-- 右下角缩略导航雷达 + 防迷路相机控制 -->
+      <div class="nav-hud">
+        <div class="minimap-box" id="minimapBox" title="点击或拖拽红框立即跳转视野">
+          <canvas id="minimapCanvas"></canvas>
+          <div class="minimap-label">MINIMAP</div>
+        </div>
+        <div class="cam-pill">
+          <button id="camOut" class="cam-btn">－</button>
+          <span class="cam-zoom-pct" id="zoomPct">72%</span>
+          <button id="camIn" class="cam-btn">＋</button>
+          <button id="camFit" class="cam-btn">全览</button>
+          <button id="camFocus" class="cam-btn">居中</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 右侧停靠式流派轻创作台 (真 Flex 成员，绝不遮挡地图) -->
+    <aside id="inspector-panel" aria-label="流派专属轻创作台">
+      <div class="dock-sticky" id="dockSticky"></div>
+      <div class="dock-scroll" id="dockScroll"></div>
+    </aside>
+  </div>
+
+  <!-- 听感密码实验室 Modal -->
+  <div class="modal-backdrop" id="labModal">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="kicker" style="margin-bottom:2px;"><span>SONIC KNOB LAB</span></div>
+          <h2 class="font-serif" style="font-size:1.35rem;">听感密码实验室：4个旋钮听懂所有曲风</h2>
+          <p style="font-size:0.77rem;color:var(--muted);margin-top:4px;line-height:1.55;">
+            不用背乐理！点开下面 4 组 A/B 声音小实验，直接用耳朵感受<strong>节拍松紧、空间远近、音色脾气、和声情绪</strong>这四个旋钮怎么变出千变万化的音乐风格。
+          </p>
+        </div>
+        <button id="closeLabBtn" class="mini-act-btn">✕</button>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="kicker"><span>01 · GROOVE &amp; PULSE</span><span>节拍松紧</span></div>
+          <p style="font-size:0.74rem;color:var(--muted);line-height:1.5;">机器精准直拍像踩着节拍器狂飙；人声摇摆拖拽 (Swing) 故意慢半拍，自带微醺律动。</p>
+          <div class="ab-row">
+            <button class="ab-btn" data-demo="time_grid">▶ A: 机器精准直拍</button>
+            <button class="ab-btn" data-demo="time_swing">▶ B: 人声摇摆拖拽</button>
+          </div>
+        </div>
+        <div class="lab-card">
+          <div class="kicker"><span>02 · ROOM &amp; SPACE</span><span>空间远近</span></div>
+          <p style="font-size:0.74rem;color:var(--muted);line-height:1.5;">贴耳小房间干声像乐手就在你面前；加上迷雾大教堂混响，整个空气都在跟着震动。</p>
+          <div class="ab-row">
+            <button class="ab-btn" data-demo="space_dry">▶ A: 贴耳小房间干声</button>
+            <button class="ab-btn" data-demo="space_wet">▶ B: 迷雾大教堂混响</button>
+          </div>
+        </div>
+        <div class="lab-card">
+          <div class="kicker"><span>03 · TIMBRE &amp; GRIT</span><span>音色脾气</span></div>
+          <p style="font-size:0.74rem;color:var(--muted);line-height:1.5;">原声清透木质温暖干净；加上过载失真与电子颗粒，立刻长出摇滚与赛博的酷脾气。</p>
+          <div class="ab-row">
+            <button class="ab-btn" data-demo="mat_pure">▶ A: 原声清透木质</button>
+            <button class="ab-btn" data-demo="mat_grit">▶ B: 过载失真颗粒</button>
+          </div>
+        </div>
+        <div class="lab-card">
+          <div class="kicker"><span>04 · CHORD COLOR</span><span>和声情绪</span></div>
+          <p style="font-size:0.74rem;color:var(--muted);line-height:1.5;">阳光舒展大调明快好听；换成深夜微醺七/九和弦，瞬间染上都市霓虹与爵士氛围。</p>
+          <div class="ab-row">
+            <button class="ab-btn" data-demo="harm_triad">▶ A: 阳光舒展大调</button>
+            <button class="ab-btn" data-demo="harm_jazz">▶ B: 深夜微醺七和弦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 8 套唱片厂牌级文化视觉主题 + 6 大声学家族 + 4 维听感坐标
+     * ============================================================================
+     */
+    const THEMES = {
+      ecm:       { name: 'ECM 档案纸本',     dark: false, bg: '#F4F0E6', palette: ['#3B5B53', '#B86B4B', '#7B8F85', '#A38B6D'], style: 'ecm' },
+      bluenote:  { name: 'Blue Note 午夜爵士', dark: true,  bg: '#131B2E', palette: ['#E09F3E', '#4EA8DE', '#F3EBD8', '#C96F3B'], style: 'bluenote' },
+      '4ad':     { name: '4AD 迷雾音墙',     dark: true,  bg: '#231E29', palette: ['#D69FB0', '#9E8FB2', '#7FC8D6', '#F0EAF4'], style: '4ad' },
+      bauhaus:   { name: '包豪斯工业电音',   dark: false, bg: '#ECEAE4', palette: ['#D93829', '#1D56A8', '#E5B82E', '#181818'], style: 'bauhaus' },
+      motown70s: { name: '70s 黄金黑胶',     dark: false, bg: '#F5E9D6', palette: ['#D9622B', '#D49B27', '#3B6E5C', '#8C3B2B'], style: 'motown70s' },
+      tokyo80s:  { name: '永井博东京暮色',   dark: true,  bg: '#1D3549', palette: ['#E86F68', '#48BFE3', '#F7B267', '#F2D5F8'], style: 'tokyo80s' },
+      warp:      { name: 'Warp 前卫实验',    dark: true,  bg: '#1A1D21', palette: ['#A3E635', '#38BDF8', '#F472B6', '#E8ECEF'], style: 'warp' },
+      hyper:     { name: '当代波普超流行',   dark: false, bg: '#F8F7FA', palette: ['#E11D8F', '#3B5BFF', '#00B8D9', '#FF8A00'], style: 'hyper' }
+    };
+
+    const FAMILIES = {
+      roots:      { name: '根源与古典极简', color: '#3B5B53' },
+      jazz_soul:  { name: '爵士与灵魂律动', color: '#D49B27' },
+      rock:       { name: '摇滚与另类噪墙', color: '#C73866' },
+      hiphop:     { name: '嘻哈与街头节拍', color: '#B85D3B' },
+      electronic: { name: '电子与俱乐部',   color: '#1D56A8' },
+      urban_pop:  { name: '都市流行与当代', color: '#E11D8F' }
+    };
+
+    const AXIS_META = {
+      time:    { top: '▲ 律动舞池 / 精准驱动', bottom: '▼ 氛围漂浮 / 自由摇摆', label: '节拍驱动' },
+      texture: { top: '▲ 电子合成 / 失真塑形', bottom: '▼ 原声木质 / 真实直录', label: '音色质地' },
+      space:   { top: '▲ 迷雾沉浸 / 宏大混响', bottom: '▼ 贴耳干脆 / 近场直录', label: '空间景深' },
+      harmony: { top: '▲ 暗涌张力 / 实验解构', bottom: '▼ 明快舒展 / 轻松入耳', label: '情绪张力' }
+    };
+
+    // 4 种情绪和声色彩 (锁定音阶，保证怎么按都不会跑调)
+    const MOODS = {
+      bright:   { label: '☀️ 明亮松弛', scale: [0, 2, 4, 7, 9, 12, 14, 16], chords: [[0,4,7,11], [9,12,16,19], [5,9,12,16], [7,11,14,17]] },
+      midnight: { label: '🌙 深夜微醺', scale: [0, 3, 5, 7, 10, 12, 14, 15], chords: [[0,3,7,10,14], [5,8,12,15], [7,10,14,17], [3,7,10,14]] },
+      dark:     { label: '⚡ 暗黑张力', scale: [0, 1, 3, 5, 7, 8, 10, 12],  chords: [[0,3,7,10], [1,5,8,12], [0,3,7,8], [7,10,13,15]] },
+      dreamy:   { label: '☁️ 漂浮迷幻', scale: [0, 2, 4, 6, 7, 9, 11, 14],  chords: [[0,4,7,11,14], [2,6,9,13], [0,4,7,11,18], [9,12,16,19]] }
+    };
+
+    const PAD_KEYS = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'];
+    const SEQ_LABELS = ['高 · 6', '5', '4', '3', '2', '低 · 1'];
+
+    /**
+     * ============================================================================
+     * 2. 45 个核心流派全景谱系与专属音频配方数据库 (1930s–2020s)
+     * ============================================================================
+     */
+    function mkG(id, name, en, year, family, theme, dna, parents, formula, catalyst, artists, criticNote, ap) {
+      return {
+        id, name, en, year, family, theme,
+        time: dna[0], texture: dna[1], space: dna[2], harmony: dna[3],
+        parents, children: [], formula, catalyst, artists, criticNote,
+        audioProfile: ap
+      };
+    }
+
+    const GENRES = [
+      // --- 1. roots 根源与古典极简 (8) ---
+      mkG('impressionism', '印象派古典', 'Classical Impressionism', 1930, 'roots', 'ecm', [12, 8, 86, 68], [],
+        '平行九和弦色彩 + 钢琴延音云雾 + 消融节拍 = 印象派', '现代三角钢琴延音踏板与色彩配器',
+        ['Debussy — La Mer', 'Ravel — Miroirs'], '和弦不再急于解决回家，像光线在水面停留晕染，直接启发了百年后的冷爵士与氛围音乐。',
+        { bpm: 72, bpmMin: 58, bpmMax: 92, swing: 0, rootMidi: 60, drumKit: 'brush', bassStyle: 'drone', chordStyle: 'wash',
+          leadOptions: [{id:'piano',label:'三角钢琴'},{id:'flute_pad',label:'长笛气息'},{id:'ambient_pad',label:'弦乐云雾'}],
+          starter: [[0,4],[4,2],[8,5],[12,3],[14,1]] }),
+
+      mkG('delta-blues', '三角洲布鲁斯', 'Delta Blues', 1932, 'roots', 'motown70s', [18, 12, 20, 42], [],
+        '12小节属七进行 + 降三/降七蓝调音摩擦 + 滑棒吉他 = 布鲁斯', '钢弦木吉他、金属滑棒与密西西比酒馆',
+        ['Robert Johnson', 'Muddy Waters'], '吉他推弦故意停在大三度与小三度之间，奠定了整个现代流行乐的忧郁与律动源头。',
+        { bpm: 86, bpmMin: 68, bpmMax: 112, swing: 0.34, rootMidi: 52, drumKit: 'brush', bassStyle: 'walking', chordStyle: 'strum',
+          leadOptions: [{id:'clean_guitar',label:'滑棒木吉他'},{id:'warm_brass',label:'蓝调口琴'},{id:'epiano',label:'酒馆电钢'}],
+          starter: [[0,0],[3,2],[6,3],[8,4],[11,2],[14,1]] }),
+
+      mkG('folk-revival', '民谣复兴', 'Folk Revival', 1956, 'roots', 'ecm', [24, 10, 24, 20],
+        [{id:'delta-blues', mutation:'吸收草根叙事传统，转向诗意木吉他弹唱'}],
+        '原声木吉他指弹 + 叙事诗歌歌词 + 贴耳干声 = 民谣', '钢弦木吉他与格林威治村咖啡馆',
+        ['Bob Dylan — Freewheelin’', 'Joni Mitchell — Blue'], '几乎无需鼓组，全靠吉他低音弦稳定拨动托起歌词叙事，追求最朴素的真实感。',
+        { bpm: 98, bpmMin: 78, bpmMax: 122, swing: 0.1, rootMidi: 60, drumKit: 'brush', bassStyle: 'walking', chordStyle: 'strum',
+          leadOptions: [{id:'clean_guitar',label:'原声指弹'},{id:'kalimba',label:'曼陀林拨弦'},{id:'flute_pad',label:'木笛清音'}],
+          starter: [[0,1],[2,3],[4,4],[8,2],[10,3],[12,5]] }),
+
+      mkG('bossa-nova', '波萨诺瓦', 'Bossa Nova', 1958, 'roots', 'motown70s', [34, 14, 38, 48],
+        [{id:'modal-jazz', mutation:'将冷爵士大七和弦嫁接到南美桑巴切分'}],
+        '减速桑巴切分 + 大七和弦 + 耳语尼龙吉他 = 波萨诺瓦', '尼龙弦古典吉他与里约海滨公寓',
+        ['Stan Getz & João Gilberto', 'Antônio Carlos Jobim'], '轻盈敲击军鼓金属边的切分与尼龙弦圆润拨弦交织，自带午后海风松弛感。',
+        { bpm: 120, bpmMin: 98, bpmMax: 138, swing: 0.12, rootMidi: 57, drumKit: 'brush', bassStyle: 'reggae', chordStyle: 'bossa',
+          leadOptions: [{id:'clean_guitar',label:'尼龙吉他'},{id:'epiano',label:'海风电钢'},{id:'flute_pad',label:'爵士长笛'}],
+          starter: [[0,2],[3,4],[6,3],[10,5],[12,2],[14,1]] }),
+
+      mkG('minimalism', '极简主义', 'Minimalism', 1965, 'roots', 'ecm', [86, 26, 62, 82],
+        [{id:'impressionism', mutation:'抛弃线性高潮，转向短动机精密循环'}],
+        '短小音型高频重复 + 相位错位 + 剥离高潮 = 极简主义', '磁带循环实验与纽约先锋画廊',
+        ['Steve Reich — Music for 18 Musicians', 'Terry Riley — In C'], '相同乐句缓慢错开半拍时，听众脑中会浮现出幽灵新旋律，直接预告了电子舞曲的循环美学。',
+        { bpm: 126, bpmMin: 100, bpmMax: 148, swing: 0, rootMidi: 62, drumKit: 'brush', bassStyle: 'drone', chordStyle: 'pulse',
+          leadOptions: [{id:'kalimba',label:'马林巴木琴'},{id:'piano',label:'相位钢琴'},{id:'bell_pluck',label:'钟琴脉冲'}],
+          starter: [[0,0],[2,2],[4,4],[6,2],[8,1],[10,3],[12,5],[14,3]] }),
+
+      mkG('reggae', '雷鬼', 'Reggae', 1968, 'roots', 'motown70s', [42, 22, 46, 26],
+        [{id:'soul', mutation:'放慢美式灵魂乐速度，将重音彻底翻转至反拍'}],
+        '反拍短促吉他 (Skank) + 第三拍 One-Drop + 旋律厚重贝斯 = 雷鬼', '牙买加金斯敦街头音响系统',
+        ['Bob Marley — Exodus', 'Toots & The Maytals'], '第一拍刻意留空，吉他只在 2、4 拍空隙短促切入，低沉贝斯成为真正的旋律主角。',
+        { bpm: 78, bpmMin: 66, bpmMax: 96, swing: 0.18, rootMidi: 57, drumKit: 'dub', bassStyle: 'reggae', chordStyle: 'skank',
+          leadOptions: [{id:'epiano',label:'风琴切音'},{id:'clean_guitar',label:'反拍吉他'},{id:'warm_brass',label:'阳光铜管'}],
+          starter: [[2,3],[6,4],[10,2],[12,5],[14,3]] }),
+
+      mkG('afrobeat', '非洲节拍', 'Afrobeat', 1969, 'roots', 'motown70s', [48, 24, 38, 56],
+        [{id:'funk', mutation:'将放克切分拉长展开，融入西非复合多节奏'}],
+        '西非复合多节奏 + 放克切分贝斯 + 爵士大乐队铜管 = 非洲节拍', '拉各斯 The Shrine 俱乐部大型乐队',
+        ['Fela Kuti — Zombie', 'Tony Allen'], '底鼓、手鼓、吉他与铜管在各自精密错拍上奔跑十余分钟，催生出极具感染力的集体律动。',
+        { bpm: 118, bpmMin: 102, bpmMax: 134, swing: 0.14, rootMidi: 52, drumKit: 'acoustic', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'warm_brass',label:'炽热铜管'},{id:'epiano',label:'复古风琴'},{id:'kalimba',label:'非洲拇指琴'}],
+          starter: [[0,1],[2,3],[5,4],[8,2],[11,5],[14,3]] }),
+
+      mkG('dub', '达布', 'Dub', 1972, 'roots', 'motown70s', [54, 48, 96, 72],
+        [{id:'reggae', mutation:'抽离主唱，把调音台与弹簧混响变成即兴乐器'}],
+        'Reggae 深沉低音 + 调音台推子静音 + 无限弹簧混响延迟 = Dub', '4轨调音台、弹簧混响器与磁带延迟',
+        ['King Tubby', 'Augustus Pablo'], '军鼓敲击拖出漫长金属回声，轨道突然静音制造真空感，是所有现代混音与低音电子乐的祖师。',
+        { bpm: 74, bpmMin: 64, bpmMax: 92, swing: 0.16, rootMidi: 55, drumKit: 'dub', bassStyle: 'reggae', chordStyle: 'skank',
+          leadOptions: [{id:'bell_pluck',label:'延迟口风琴'},{id:'epiano',label:'回声风琴'},{id:'flute_pad',label:'迷雾长笛'}],
+          starter: [[0,4],[6,2],[10,5],[14,3]] }),
+
+      // --- 2. jazz_soul 爵士与灵魂律动 (8) ---
+      mkG('swing', '摇摆乐', 'Swing', 1935, 'jazz_soul', 'bluenote', [22, 14, 48, 38],
+        [{id:'delta-blues', mutation:'将个人布鲁斯升级为大乐队都市舞厅摇摆'}],
+        '四拍行走贝斯 + 叮叮镲三连音摇摆 + 铜管齐奏 = 摇摆乐', '大编制爵士乐队与哈莱姆社交舞厅',
+        ['Duke Ellington', 'Count Basie'], '萨克斯与小号声部一问一答，立式贝斯永不停歇步行，三连音摇摆让脚步自然离地。',
+        { bpm: 138, bpmMin: 110, bpmMax: 164, swing: 0.38, rootMidi: 58, drumKit: 'brush', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'warm_brass',label:'摇摆铜管'},{id:'piano',label:'大乐队钢琴'},{id:'clean_guitar',label:'空心爵士吉他'}],
+          starter: [[0,2],[3,4],[6,3],[8,5],[11,2],[14,4]] }),
+
+      mkG('bebop', '比波普', 'Bebop', 1946, 'jazz_soul', 'bluenote', [28, 18, 34, 84],
+        [{id:'swing', mutation:'剥离舞厅娱乐，大幅提速转向高智识即兴'}],
+        '极速摇摆节拍 + 密集半音即兴 + 三全音替代和弦 = 比波普', '4-5人小型乐队与纽约午夜地下俱乐部',
+        ['Charlie Parker', 'Dizzy Gillespie'], '萨克斯如闪电穿过密集和弦网，钢琴不规则切入伴奏，把爵士解放为纯粹先锋艺术。',
+        { bpm: 158, bpmMin: 128, bpmMax: 186, swing: 0.36, rootMidi: 58, drumKit: 'brush', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'warm_brass',label:'萨克斯独奏'},{id:'piano',label:'波普钢琴'},{id:'bell_pluck',label:'颤音琴'}],
+          starter: [[0,1],[2,3],[3,4],[6,5],[8,2],[10,4],[13,3],[15,1]] }),
+
+      mkG('modal-jazz', '冷爵士与调式', 'Modal Jazz', 1959, 'jazz_soul', 'bluenote', [26, 18, 68, 66],
+        [{id:'bebop', mutation:'做减法：放慢速度，用留白取代音符轰炸'}, {id:'impressionism', mutation:'引入德彪西式平行和声色彩'}],
+        '单一调式宽广留白 + 弱音小号克制呼吸 + 四度钢琴 = 冷爵士', '立体声高保真录音室与黑胶音响',
+        ['Miles Davis — Kind of Blue', 'Bill Evans'], '弱音器小号长音之间留出巨大沉默，在极度克制中释放出深夜蓝调般的优雅深度。',
+        { bpm: 102, bpmMin: 78, bpmMax: 124, swing: 0.3, rootMidi: 62, drumKit: 'brush', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'warm_brass',label:'弱音小号'},{id:'piano',label:'午夜钢琴'},{id:'epiano',label:'温暖电钢'}],
+          starter: [[0,3],[6,5],[10,4],[14,2]] }),
+
+      mkG('soul', '灵魂乐', 'Soul & Motown', 1962, 'jazz_soul', 'motown70s', [40, 22, 42, 22],
+        [{id:'delta-blues', mutation:'融入教堂福音炽热唱腔与摩城精致编曲'}],
+        '教堂福音炽热人声 + 精密流行弦乐 + 旋律化电贝斯 = 灵魂乐', '底特律摩城流水线录音室与点唱机',
+        ['Marvin Gaye', 'Aretha Franklin'], '电贝斯像第二条主唱旋律般灵动游走，清脆铃鼓与温暖弦乐构筑起最具人情味的流行黄金时代。',
+        { bpm: 114, bpmMin: 90, bpmMax: 132, swing: 0.16, rootMidi: 57, drumKit: 'acoustic', bassStyle: 'walking', chordStyle: 'soul',
+          leadOptions: [{id:'epiano',label:'摩城电钢'},{id:'warm_brass',label:'灵魂铜管'},{id:'clean_guitar',label:'温暖吉他'}],
+          starter: [[0,2],[3,4],[6,5],[8,3],[12,2],[14,4]] }),
+
+      mkG('funk', '放克', 'Funk', 1967, 'jazz_soul', 'motown70s', [54, 28, 16, 34],
+        [{id:'soul', mutation:'把所有乐器压缩为 16 分切分打击乐'}],
+        '死锁第一拍 (On the One) + Slap Bass + 切音吉他 = 放克', '电贝斯击弦技法与哇音踏板',
+        ['James Brown', 'Parliament'], '电吉他像军鼓般短促切音，与弹跳贝斯死死咬合在 16 分网格里，和声全部让位给纯粹律动。',
+        { bpm: 112, bpmMin: 96, bpmMax: 128, swing: 0.12, rootMidi: 52, drumKit: 'acoustic', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'epiano',label:'Clavinet 切音'},{id:'warm_brass',label:'放克铜管'},{id:'acid_lead',label:'哇音合成器'}],
+          starter: [[0,0],[2,3],[5,4],[8,2],[10,5],[13,3]] }),
+
+      mkG('jazz-fusion', '融合爵士', 'Jazz Fusion', 1970, 'jazz_soul', 'bluenote', [56, 54, 46, 82],
+        [{id:'bebop', mutation:'全面通电，用摇滚音量与放克重拍重塑爵士'}, {id:'psych-rock', mutation:'吸收迷幻失真音色与即兴张力'}],
+        '爵士高阶即兴 + 电钢与模拟合成器 + 放克重拍 = 融合爵士', 'Fender Rhodes 电钢与早期模拟合成器',
+        ['Miles Davis — Bitches Brew', 'Herbie Hancock'], '电钢、合成器与重型电贝斯高速飙技，充满 70 年代未来主义都市科幻感。',
+        { bpm: 122, bpmMin: 100, bpmMax: 142, swing: 0.14, rootMidi: 52, drumKit: 'acoustic', bassStyle: 'slap', chordStyle: 'jazz',
+          leadOptions: [{id:'epiano',label:'Rhodes 电钢'},{id:'polysynth',label:'模拟独奏合成'},{id:'clean_guitar',label:'融合电吉他'}],
+          starter: [[0,1],[2,4],[5,5],[7,3],[10,2],[13,4],[15,5]] }),
+
+      mkG('disco', '迪斯科', 'Disco', 1975, 'jazz_soul', 'motown70s', [76, 44, 52, 16],
+        [{id:'soul', mutation:'放大弦乐华丽感并加速至 124 BPM'}, {id:'funk', mutation:'将切分底鼓拉直为四四拍直推'}],
+        '四四拍重底鼓 + 反拍闪亮开镲 + 八度贝斯与弦乐 = 迪斯科', '双黑胶唱盘 DJ 接歌与纽约 Studio 54',
+        ['Chic', 'Donna Summer — I Feel Love'], '每拍必落的底鼓与反拍开镲构筑起现代舞池的心跳标准，直接开启了电子俱乐部纪元。',
+        { bpm: 124, bpmMin: 112, bpmMax: 136, swing: 0, rootMidi: 60, drumKit: '909', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'polysynth',label:'华丽弦乐合成'},{id:'epiano',label:'舞池电钢'},{id:'clean_guitar',label:'迪斯科扫弦'}],
+          starter: [[0,2],[4,4],[6,5],[8,3],[12,4],[14,5]] }),
+
+      mkG('neo-soul', '新灵魂乐', 'Neo-Soul', 1996, 'jazz_soul', 'bluenote', [32, 42, 54, 44],
+        [{id:'soul', mutation:'融合嘻哈非量化拖拍，回归有机模拟体温'}, {id:'boom-bap', mutation:'借用 MPC 微醺碎拍重塑 R&B 骨髓'}],
+        'J Dilla 式微醺拖拍 + Rhodes 电钢九和弦 + 私密人声 = 新灵魂', 'MPC3000 关闭量化功能 + 模拟电钢',
+        ['D’Angelo — Voodoo', 'Erykah Badu'], '军鼓刻意滞后几毫秒，营造迷人的重力下坠与微醺律动，是当代都市深夜的终极美学。',
+        { bpm: 86, bpmMin: 72, bpmMax: 102, swing: 0.34, rootMidi: 53, drumKit: 'lofi', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'epiano',label:'微醺 Rhodes'},{id:'flute_pad',label:'丝绒合成器'},{id:'clean_guitar',label:'温暖爵士吉他'}],
+          starter: [[0,2],[5,4],[8,3],[11,5],[14,2]] }),
+
+      // --- 3. rock 摇滚与另类噪墙 (9) ---
+      mkG('psych-rock', '迷幻摇滚', 'Psychedelic Rock', 1967, 'rock', '4ad', [36, 48, 78, 64],
+        [{id:'delta-blues', mutation:'通电过载，把录音室变成超现实声音画布'}],
+        '法兹失真 + 相位扫频 + 异域调式 = 迷幻摇滚', '多轨磁带机、Fuzz 踏板与反文化音乐节',
+        ['Jimi Hendrix', 'Pink Floyd'], '吉他音色像液体在左右耳间缓慢扫频漂浮，打破了摇滚乐硬朗直白的物理边界。',
+        { bpm: 102, bpmMin: 82, bpmMax: 124, swing: 0.14, rootMidi: 52, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'wash',
+          leadOptions: [{id:'fuzz_guitar',label:'法兹迷幻吉他'},{id:'epiano',label:'迷幻风琴'},{id:'flute_pad',label:'异域长笛'}],
+          starter: [[0,1],[3,3],[6,4],[10,5],[12,2]] }),
+
+      mkG('heavy-metal', '重金属', 'Heavy Metal', 1970, 'rock', 'warp', [64, 72, 36, 68],
+        [{id:'psych-rock', mutation:'降调、加重失真，提纯为钢铁重型 Riff'}],
+        '高增益失真强力和弦 + 暗黑 Riff + 双踩底鼓 = 重金属', '高功率堆叠音箱与工业重镇伯明翰',
+        ['Black Sabbath', 'Metallica'], '省略三音的强力和弦在极限失真下轰鸣咆哮，充满钢铁般冷峻而原始的物理力量。',
+        { bpm: 132, bpmMin: 106, bpmMax: 162, swing: 0, rootMidi: 52, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'power',
+          leadOptions: [{id:'fuzz_guitar',label:'高增益失真吉他'},{id:'acid_lead',label:'金属独奏'},{id:'bell_pluck',label:'暗黑管风琴'}],
+          starter: [[0,0],[2,0],[3,1],[6,2],[8,0],[10,3],[12,1],[14,0]] }),
+
+      mkG('punk-rock', '朋克摇滚', 'Punk Rock', 1976, 'rock', 'bauhaus', [68, 56, 16, 54],
+        [{id:'psych-rock', mutation:'向臃肿摇滚宣战，削减回极速粗糙三和弦'}],
+        '极速全下拨三和弦 + 车库干声直录 + DIY 呐喊 = 朋克', '廉价吉他、独立 7 寸黑胶与纽约 CBGB',
+        ['Ramones', 'The Clash'], '两分钟不间断全下拨八分音符轰炸，把粗糙、直接与不完美本身当作最有力的武器。',
+        { bpm: 166, bpmMin: 138, bpmMax: 188, swing: 0, rootMidi: 57, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'power',
+          leadOptions: [{id:'fuzz_guitar',label:'车库过载吉他'},{id:'clean_guitar',label:'粗糙扫弦'},{id:'polysynth',label:'新浪潮合成器'}],
+          starter: [[0,2],[2,2],[4,4],[6,4],[8,3],[10,3],[12,5],[14,4]] }),
+
+      mkG('post-punk', '后朋克', 'Post-Punk', 1979, 'rock', '4ad', [74, 58, 72, 70],
+        [{id:'punk-rock', mutation:'冷却愤怒，转向内省与建筑空间感'}, {id:'dub', mutation:'把深沉旋律贝斯推向最前景并注入回声'}],
+        '合唱效果前景贝斯 + 尖锐碎裂吉他 + Dub 冰冷回声 = 后朋克', '合唱效果器与曼彻斯特后工业仓库',
+        ['Joy Division — Unknown Pleasures', 'The Cure'], '高音区拨片贝斯跑到最前面弹奏主旋律，军鼓带有工厂空旷混响，冷峻而极具戏剧张力。',
+        { bpm: 134, bpmMin: 112, bpmMax: 154, swing: 0, rootMidi: 52, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'pulse',
+          leadOptions: [{id:'clean_guitar',label:'冷峻合唱吉他'},{id:'polysynth',label:'暗冷合成器'},{id:'fuzz_guitar',label:'尖锐碎裂吉他'}],
+          starter: [[0,1],[4,3],[6,2],[8,4],[12,1],[14,2]] }),
+
+      mkG('indie-rock', '独立摇滚', 'Indie Rock', 1986, 'rock', 'ecm', [50, 44, 48, 36],
+        [{id:'post-punk', mutation:'保留独立 DIY 精神，融入明亮悦耳吉他流行旋律'}],
+        '清脆叮当吉他 + 青年内省叙事 + 温暖乐队合奏 = 独立摇滚', '独立厂牌、校园电台与 Livehouse',
+        ['The Smiths', 'The Strokes'], '在车库粗粝与悦耳旋律之间找到完美平衡，成为近四十年来全球青年文化最核心的表达载体。',
+        { bpm: 124, bpmMin: 102, bpmMax: 144, swing: 0.06, rootMidi: 60, drumKit: 'rock', bassStyle: 'walking', chordStyle: 'strum',
+          leadOptions: [{id:'clean_guitar',label:'叮当清音吉他'},{id:'fuzz_guitar',label:'温暖过载吉他'},{id:'epiano',label:'独立风琴'}],
+          starter: [[0,2],[2,4],[4,5],[6,4],[8,3],[10,2],[12,4],[14,3]] }),
+
+      mkG('shoegaze', '盯鞋摇滚', 'Shoegaze', 1990, 'rock', '4ad', [56, 76, 98, 72],
+        [{id:'post-punk', mutation:'用海量失真与反向混响彻底淹没冷峻骨架'}],
+        '甜美大九旋律 + 反向混响法兹音墙 + 退入深处人声 = 盯鞋', '巨型效果器踏板阵列与颤音摇把',
+        ['My Bloody Valentine — Loveless', 'Slowdive'], '吉他音高如海啸微微起伏，极端噪音音墙却奇异地令人感到温柔与安全。',
+        { bpm: 108, bpmMin: 86, bpmMax: 128, swing: 0.05, rootMidi: 52, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'wash',
+          leadOptions: [{id:'fuzz_guitar',label:'迷雾吉他墙'},{id:'ambient_pad',label:'空灵合成器'},{id:'bell_pluck',label:'钟声延音'}],
+          starter: [[0,4],[4,5],[8,3],[12,2]] }),
+
+      mkG('grunge', '垃圾摇滚', 'Grunge', 1991, 'rock', '4ad', [48, 66, 34, 44],
+        [{id:'punk-rock', mutation:'继承反叛，放慢速度增加泥泞重量'}, {id:'heavy-metal', mutation:'借用厚重低频失真 Riff'}],
+        '朋克原始愤怒 + 金属泥泞失真 + 静谧主歌/核爆副歌 = 垃圾摇滚', '失真踏板、西雅图车库与 MTV 时代',
+        ['Nirvana — Nevermind', 'Soundgarden'], '主歌克制阴郁的清音吉他，在副歌第一拍瞬间踩下失真踏板引爆情绪，极具宣泄力。',
+        { bpm: 118, bpmMin: 94, bpmMax: 138, swing: 0.06, rootMidi: 53, drumKit: 'rock', bassStyle: 'fuzz', chordStyle: 'power',
+          leadOptions: [{id:'fuzz_guitar',label:'西雅图泥泞吉他'},{id:'clean_guitar',label:'阴郁清音'},{id:'epiano',label:'暗沉风琴'}],
+          starter: [[0,1],[3,2],[6,4],[8,3],[11,1],[14,2]] }),
+
+      mkG('post-rock', '后摇滚', 'Post-Rock', 1994, 'rock', '4ad', [46, 48, 94, 76],
+        [{id:'minimalism', mutation:'借用极简动机循环构建宏大渐强'}, {id:'shoegaze', mutation:'将吉他音墙化作器乐叙事洪流'}],
+        '摇滚编制 − 人声副歌 + 延迟轮拨吉他 + 史诗渐强 = 后摇滚', '立体声延迟踏板与沉浸式 Livehouse',
+        ['Mogwai', 'Explosions in the Sky'], '简单动机在延迟中反复叠加，鼓组步步紧逼直至彻底决堤，用纯器乐拍一部脑内电影。',
+        { bpm: 88, bpmMin: 70, bpmMax: 112, swing: 0, rootMidi: 62, drumKit: 'rock', bassStyle: 'drone', chordStyle: 'wash',
+          leadOptions: [{id:'clean_guitar',label:'延迟轮拨吉他'},{id:'piano',label:'孤寂钢琴'},{id:'ambient_pad',label:'史诗弦乐墙'}],
+          starter: [[0,2],[2,4],[4,5],[6,4],[8,2],[10,4],[12,5],[14,3]] }),
+
+      mkG('math-rock', '数学摇滚', 'Math Rock', 1998, 'rock', 'ecm', [76, 36, 44, 82],
+        [{id:'post-rock', mutation:'把宏大器乐收束为精密奇数拍游戏'}, {id:'jazz-fusion', mutation:'吸收复杂节奏配合与高超指法'}],
+        '不规则切分迷宫 + 清音电吉他点弦 + 少年情绪 = 数学摇滚', '开放调弦电吉他与高解析度干混音',
+        ['American Football', 'Toe'], '拍子总在意想不到的地方突然折返，清脆吉他点弦如碎玻璃在午后阳光下闪烁。',
+        { bpm: 136, bpmMin: 112, bpmMax: 156, swing: 0, rootMidi: 65, drumKit: 'acoustic', bassStyle: 'walking', chordStyle: 'pulse',
+          leadOptions: [{id:'clean_guitar',label:'点弦清音吉他'},{id:'kalimba',label:'清脆木琴'},{id:'epiano',label:'透明电钢'}],
+          starter: [[0,3],[3,5],[5,2],[8,4],[10,5],[13,1],[15,3]] }),
+
+      // --- 4. hiphop 嘻哈与街头节拍 (7) ---
+      mkG('old-school-hh', '老派嘻哈', 'Old School Hip-Hop', 1979, 'hiphop', 'motown70s', [66, 48, 28, 22],
+        [{id:'funk', mutation:'双唱盘循环放克纯鼓段 Breakbeat 催生街头说唱'}],
+        '双唱盘 Breakbeat 循环 + 早期鼓机 + 派对律动 = 老派嘻哈', '布朗克斯街区派对与双黑胶唱盘',
+        ['Grandmaster Flash', 'Run-D.M.C.'], 'DJ 用双手在两张黑胶间无缝延长放克鼓段，彻底改写了人类创作音乐的采样逻辑。',
+        { bpm: 108, bpmMin: 92, bpmMax: 124, swing: 0.16, rootMidi: 55, drumKit: '808', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'warm_brass',label:'派对铜管'},{id:'polysynth',label:'复古电子琴'},{id:'bell_pluck',label:'牛铃切音'}],
+          starter: [[0,0],[3,2],[6,3],[8,4],[12,2],[14,1]] }),
+
+      mkG('boom-bap', '黄金年代 Boom Bap', 'Boom Bap', 1988, 'hiphop', 'motown70s', [54, 60, 32, 34],
+        [{id:'old-school-hh', mutation:'引入 12-bit 硬件采样器切片爵士黑胶'}],
+        '12-bit 采样器颗粒 + 重底鼓脆军鼓 + 灵魂黑胶切片 = Boom Bap', 'Akai MPC60 / SP-1200 与纽约东海岸街头',
+        ['Nas — Illmatic', 'A Tribe Called Quest'], '底鼓与军鼓带有厚实毛刺的 12-bit 暖色颗粒，与爵士电钢切片碰撞出最硬核的街头诗意。',
+        { bpm: 92, bpmMin: 78, bpmMax: 106, swing: 0.28, rootMidi: 62, drumKit: 'lofi', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'epiano',label:'爵士黑胶电钢'},{id:'warm_brass',label:'采样铜管'},{id:'piano',label:'颗粒钢琴'}],
+          starter: [[0,2],[3,4],[6,3],[10,5],[12,2]] }),
+
+      mkG('g-funk', '西海岸 G-Funk', 'G-Funk', 1992, 'hiphop', 'tokyo80s', [58, 66, 42, 28],
+        [{id:'boom-bap', mutation:'褪去东海岸硬核颗粒，转向阳光懒散西海岸律动'}],
+        '懒散放克律动 + 高音合成器滑音 (Whine) + 深沉贝斯 = G-Funk', 'Minimoog 合成器与洛杉矶敞篷车低音',
+        ['Dr. Dre — The Chronic', 'Snoop Dogg'], '标志性的高音正弦波滑音旋律飘浮在厚重懒散的西海岸贝斯上，充满加州午后阳光。',
+        { bpm: 94, bpmMin: 80, bpmMax: 108, swing: 0.2, rootMidi: 55, drumKit: '808', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'flute_pad',label:'西海岸滑音合成'},{id:'epiano',label:'加州电钢'},{id:'polysynth',label:'温暖方波'}],
+          starter: [[0,5],[3,4],[6,5],[10,3],[12,4],[14,2]] }),
+
+      mkG('trip-hop', '神游舞曲', 'Trip-Hop', 1994, 'hiphop', '4ad', [52, 68, 84, 62],
+        [{id:'boom-bap', mutation:'大幅降速，注入阴郁弦乐与布里斯托尔雾气'}, {id:'dub', mutation:'吸收深沉次低音与空旷回声'}],
+        '慢速阴郁碎拍 + 深沉 Dub 低音 + 电影感黑色弦乐 = Trip-Hop', '布里斯托尔地下音响与模拟采样器',
+        ['Massive Attack', 'Portishead'], '像是雨夜伦敦街头的黑色电影配乐，慢速沉重的鼓点下潜藏着极度迷人的暗涌。',
+        { bpm: 80, bpmMin: 66, bpmMax: 96, swing: 0.22, rootMidi: 57, drumKit: 'lofi', bassStyle: 'reggae', chordStyle: 'wash',
+          leadOptions: [{id:'ambient_pad',label:'暗黑电影弦乐'},{id:'epiano',label:'阴郁电钢'},{id:'bell_pluck',label:'孤寂钟琴'}],
+          starter: [[0,3],[6,2],[8,4],[14,1]] }),
+
+      mkG('lofi-hiphop', 'Lo-Fi 嘻哈', 'Lo-Fi Hip-Hop', 2012, 'hiphop', 'ecm', [46, 62, 66, 26],
+        [{id:'boom-bap', mutation:'柔化攻击性，低通滤波转化为治愈循环'}, {id:'bossa-nova', mutation:'吸收温暖大七和弦与海风松弛感'}],
+        '爵士大七电钢切片 + 低通柔化脏鼓 + 磁带抖动 = Lo-Fi', 'SP-404 效果器与深夜学习直播',
+        ['Nujabes', 'J Dilla — Donuts'], '高频被刻意削弱后的闷暖质感，像雨夜窗边一杯温热咖啡，让人瞬间进入专注心流。',
+        { bpm: 82, bpmMin: 68, bpmMax: 96, swing: 0.3, rootMidi: 63, drumKit: 'lofi', bassStyle: 'walking', chordStyle: 'jazz',
+          leadOptions: [{id:'epiano',label:'磁带电钢'},{id:'piano',label:'闷暖立式琴'},{id:'kalimba',label:'雨夜木琴'}],
+          starter: [[0,2],[3,4],[6,5],[10,3],[12,4],[14,2]] }),
+
+      mkG('trap', '陷阱说唱', 'Trap', 2008, 'hiphop', 'warp', [88, 86, 64, 46],
+        [{id:'boom-bap', mutation:'告别旧黑胶采样，全面转向纯数字合成 808'}],
+        '140 BPM 半速节拍 + 饱和超长 808 低音 + 三连音踩镲 = Trap', 'FL Studio (DAW) 与亚特兰大汽车重低音',
+        ['Travis Scott — Rodeo', 'Future — DS2'], '军鼓落在第三拍制造半速压迫感，高频踩镲如机关枪极速切割时间，统治了当代全球流行。',
+        { bpm: 140, bpmMin: 120, bpmMax: 162, swing: 0, rootMidi: 60, drumKit: '808', bassStyle: 'sub808', chordStyle: 'pulse',
+          leadOptions: [{id:'bell_pluck',label:'暗黑钟琴'},{id:'piano',label:'阴郁钢琴'},{id:'flute_pad',label:'迷幻长笛'}],
+          starter: [[0,1],[3,3],[6,2],[8,4],[11,1],[14,2]] }),
+
+      mkG('uk-drill', '英国钻头', 'UK Drill', 2015, 'hiphop', 'warp', [90, 88, 52, 62],
+        [{id:'trap', mutation:'打破常规军鼓位置，将跨八度 808 滑音推向极致'}],
+        '142 BPM 错位反拍军鼓 + 跨八度 808 滑音 + 暗黑钢琴 = UK Drill', 'DAW 滑音自动化与南伦敦街头',
+        ['Headie One', 'Central Cee'], '808 低音如过山车滑向高八度又俯冲下来，军鼓总在意料之外落下，极具冷酷街头张力。',
+        { bpm: 142, bpmMin: 128, bpmMax: 156, swing: 0, rootMidi: 61, drumKit: '808', bassStyle: 'sub808', chordStyle: 'pulse',
+          leadOptions: [{id:'piano',label:'暗黑冷钢琴'},{id:'bell_pluck',label:'冷酷钟声'},{id:'ambient_pad',label:'悬疑弦乐'}],
+          starter: [[0,2],[3,1],[6,4],[9,2],[12,1],[14,3]] }),
+
+      // --- 5. electronic 电子与俱乐部 (9) ---
+      mkG('krautrock', '德国泡菜摇滚', 'Krautrock', 1971, 'electronic', 'bauhaus', [84, 68, 58, 76],
+        [{id:'psych-rock', mutation:'剔除布鲁斯摇摆，转向冷峻精准工业机械脉冲'}],
+        '永不停歇 Motorik 机械鼓点 + 早期模拟合成器 = 泡菜摇滚', '战后德国先锋实验室与模拟合成器',
+        ['Kraftwerk — Autobahn', 'Can'], '如高速公路匀速驰骋的机械四拍脉冲，直接开启了整个现代电子乐与俱乐部文化的大门。',
+        { bpm: 128, bpmMin: 110, bpmMax: 146, swing: 0, rootMidi: 57, drumKit: '909', bassStyle: 'synth', chordStyle: 'pulse',
+          leadOptions: [{id:'polysynth',label:'模拟脉冲合成'},{id:'acid_lead',label:'机械单音'},{id:'epiano',label:'冷峻风琴'}],
+          starter: [[0,1],[2,2],[4,3],[6,2],[8,4],[10,3],[12,2],[14,1]] }),
+
+      mkG('ambient', '氛围音乐', 'Ambient', 1978, 'electronic', 'ecm', [16, 74, 100, 76],
+        [{id:'impressionism', mutation:'连钢琴旋律也融化为纯空气色彩'}, {id:'minimalism', mutation:'将极简循环拉长为静态冥想'}],
+        '抽离鼓点 + 缓慢起音合成器铺底 + 无边际混响 = 氛围音乐', '磁带延迟循环与机场候机厅声学理念',
+        ['Brian Eno — Music for Airports', 'Aphex Twin'], '时间感彻底消融，合成器泛音如潮水般极其缓慢地涌起退去，既可忽略又可深潜其中。',
+        { bpm: 68, bpmMin: 56, bpmMax: 88, swing: 0, rootMidi: 61, drumKit: 'brush', bassStyle: 'drone', chordStyle: 'wash',
+          leadOptions: [{id:'ambient_pad',label:'无重力气垫'},{id:'bell_pluck',label:'空灵玻璃钟'},{id:'flute_pad',label:'呼吸风声'}],
+          starter: [[0,3],[6,5],[12,2]] }),
+
+      mkG('synth-pop', '合成器流行', 'Synth-Pop', 1981, 'electronic', 'tokyo80s', [82, 80, 62, 24],
+        [{id:'krautrock', mutation:'将冰冷实验合成器转化为浪漫抓耳流行旋律'}, {id:'disco', mutation:'保留舞池轻快四拍推进'}],
+        '复古模拟合成器钩子 + 80s 电子鼓机 + 浪漫流行旋律 = 合成器流行', 'Prophet-5 / Juno-106 与 MTV 视觉时代',
+        ['Depeche Mode', 'New Order'], '闪亮的合成器琶音与清脆电子军鼓交织出 80 年代特有的复古未来浪漫感。',
+        { bpm: 122, bpmMin: 104, bpmMax: 138, swing: 0, rootMidi: 60, drumKit: '909', bassStyle: 'synth', chordStyle: 'pulse',
+          leadOptions: [{id:'polysynth',label:'80s 复古合成'},{id:'bell_pluck',label:'霓虹钟琴'},{id:'epiano',label:'晶莹电钢'}],
+          starter: [[0,2],[2,4],[4,5],[6,4],[8,3],[10,5],[12,4],[14,2]] }),
+
+      mkG('chicago-house', '芝加哥浩室', 'Chicago House', 1985, 'electronic', 'bauhaus', [90, 88, 56, 26],
+        [{id:'disco', mutation:'用 TR-909 鼓机与合成器彻底取代真人乐队'}],
+        'TR-909 四四拍重底鼓 + 反拍开镲 + 灵魂乐切分钢琴 = House', 'Roland TR-909 与芝加哥地下仓库',
+        ['Frankie Knuckles', 'Daft Punk'], '底鼓稳踩每拍，切分钢琴在空隙欢快跳跃，滤波扫频将舞池情绪推向温暖狂欢。',
+        { bpm: 124, bpmMin: 114, bpmMax: 134, swing: 0.06, rootMidi: 60, drumKit: '909', bassStyle: 'synth', chordStyle: 'house',
+          leadOptions: [{id:'piano',label:'浩室切分钢琴'},{id:'polysynth',label:'舞池和弦合成'},{id:'epiano',label:'温暖风琴'}],
+          starter: [[0,2],[3,4],[6,5],[10,3],[12,4],[14,5]] }),
+
+      mkG('detroit-techno', '底特律泰克诺', 'Detroit Techno', 1988, 'electronic', 'bauhaus', [98, 96, 76, 74],
+        [{id:'chicago-house', mutation:'剔除温暖人声，推向极致工业极简'}, {id:'krautrock', mutation:'继承冷峻机械脉冲与未来主义想象'}],
+        '高速工业四拍底鼓 + 高共振酸液低音 + 混凝土极简 = Techno', 'TR-909 / TB-303 与底特律/柏林工业仓库',
+        ['Jeff Mills', 'Underground Resistance'], '不再寻找传统旋律，专注听高共振滤波器不断开合雕塑时间，展现纯粹的工业建筑之美。',
+        { bpm: 132, bpmMin: 120, bpmMax: 148, swing: 0, rootMidi: 53, drumKit: '909', bassStyle: 'acid', chordStyle: 'pulse',
+          leadOptions: [{id:'acid_lead',label:'303 酸液合成'},{id:'polysynth',label:'工业脉冲'},{id:'bell_pluck',label:'金属敲击'}],
+          starter: [[0,0],[2,2],[4,0],[6,3],[8,1],[10,4],[12,2],[14,0]] }),
+
+      mkG('idm', '智能舞曲', 'IDM', 1993, 'electronic', 'warp', [92, 96, 78, 96],
+        [{id:'detroit-techno', mutation:'把俱乐部舞曲带回书房，走向算法故障实验'}, {id:'ambient', mutation:'在精密碎拍下铺陈空灵氛围底色'}],
+        '毫秒级算法故障碎拍 + 精密 FM 声音设计 + 忧郁旋律 = IDM', '个人电脑 DSP 算法与 Warp 厂牌',
+        ['Aphex Twin', 'Boards of Canada'], '鼓点如碎玻璃在毫秒间精密跳跃，上方却流淌出极其温柔的童话旋律，充满智识趣味。',
+        { bpm: 136, bpmMin: 108, bpmMax: 160, swing: 0.08, rootMidi: 62, drumKit: 'hyper', bassStyle: 'acid', chordStyle: 'wash',
+          leadOptions: [{id:'bell_pluck',label:'晶莹八音盒'},{id:'epiano',label:'怀旧磁带琴'},{id:'acid_lead',label:'故障合成器'}],
+          starter: [[0,4],[2,5],[5,2],[7,4],[10,3],[13,5],[15,1]] }),
+
+      mkG('dnb', '鼓打贝斯', 'Drum & Bass', 1994, 'electronic', 'warp', [94, 92, 64, 62],
+        [{id:'dub', mutation:'继承牙买加音响系统的深渊次低音'}, {id:'detroit-techno', mutation:'融合未来主义电子音色与高速碎拍'}],
+        '172 BPM 极速切片碎拍 + 深海缓慢滚动次低音 = DnB', '采样器变速切片与伦敦地下锐舞派对',
+        ['Goldie — Timeless', 'Pendulum'], '高频碎拍以 172 BPM 狂飙疾驰，底层纯正次低音却慢悠悠呼吸，形成极致的速度反差。',
+        { bpm: 170, bpmMin: 156, bpmMax: 182, swing: 0, rootMidi: 52, drumKit: '909', bassStyle: 'sub808', chordStyle: 'wash',
+          leadOptions: [{id:'ambient_pad',label:'液态氛围气垫'},{id:'polysynth',label:'疾驰合成器'},{id:'epiano',label:'液态电钢'}],
+          starter: [[0,2],[3,4],[6,5],[10,3],[14,4]] }),
+
+      mkG('uk-garage', '英国车库', 'UK Garage', 1997, 'electronic', 'tokyo80s', [72, 84, 54, 42],
+        [{id:'chicago-house', mutation:'打破规整四拍，切分出轻盈跳跃的 2-Step 律动'}],
+        '2-Step 错位切分鼓点 + 弹性次低音 + 丝滑 R&B 切片 = UK Garage', '伦敦海盗电台与地下俱乐部',
+        ['MJ Cole', 'Burial'], '刻意拿掉第二与第四拍底鼓，让节奏像踩在弹簧上一样轻盈摇摆，极其适合深夜兜风。',
+        { bpm: 130, bpmMin: 120, bpmMax: 140, swing: 0.24, rootMidi: 58, drumKit: '909', bassStyle: 'synth', chordStyle: 'house',
+          leadOptions: [{id:'epiano',label:'弹性电钢'},{id:'bell_pluck',label:'水滴合成器'},{id:'polysynth',label:'深夜和弦'}],
+          starter: [[0,2],[3,5],[6,3],[10,4],[13,2]] }),
+
+      mkG('dubstep', '回响贝斯', 'Dubstep', 2005, 'electronic', 'warp', [90, 94, 82, 70],
+        [{id:'dub', mutation:'继承极简暗黑空间与物理级次低音震动'}, {id:'uk-garage', mutation:'将 2-Step 节奏折半为更具压迫感的半速'}],
+        '140 BPM 极简半速骨架 + 震颤摇摆低音 (Wobble) + Dub 空间 = Dubstep', '伦敦南郊巨型低音音响与数字合成器',
+        ['Burial — Untrue', 'Skream'], '第三拍沉重军鼓与胸腔震颤的 Wobble 低音在空旷暗黑空间回荡，将低频塑造成雕塑。',
+        { bpm: 140, bpmMin: 130, bpmMax: 150, swing: 0, rootMidi: 53, drumKit: '808', bassStyle: 'acid', chordStyle: 'pulse',
+          leadOptions: [{id:'acid_lead',label:'震颤摇摆合成'},{id:'bell_pluck',label:'暗黑回声钟'},{id:'ambient_pad',label:'雨夜气垫'}],
+          starter: [[0,0],[4,2],[8,3],[12,1]] }),
+
+      // --- 6. urban_pop 都市流行与当代美学 (4) ---
+      mkG('city-pop', '都市流行', 'City Pop', 1981, 'urban_pop', 'tokyo80s', [64, 56, 58, 22],
+        [{id:'disco', mutation:'将舞池律动打磨为极致精致的东亚都市美学'}, {id:'bossa-nova', mutation:'借用夏日海滨松弛感与大七和弦'}],
+        '美式软摇滚和声 + 放克切分贝斯 + 东京泡沫时代合成器光泽 = City Pop', 'Yamaha DX7 电钢与 80s 东京夜景',
+        ['山下达郎 — For You', '竹内玛莉亚 — Plastic Love'], '波光粼粼的电钢大九和弦与弹跳贝斯，宛如永井博笔下的蓝色泳池与落日余晖。',
+        { bpm: 116, bpmMin: 100, bpmMax: 132, swing: 0.08, rootMidi: 60, drumKit: 'acoustic', bassStyle: 'slap', chordStyle: 'funk',
+          leadOptions: [{id:'epiano',label:'80s DX7 电钢'},{id:'polysynth',label:'晶莹合成器'},{id:'clean_guitar',label:'清音吉他'}],
+          starter: [[0,2],[3,4],[6,5],[8,4],[10,3],[12,5],[14,4]] }),
+
+      mkG('mandopop-90s', '华语流行黄金时代', 'Mandopop 90s', 1994, 'urban_pop', 'tokyo80s', [54, 46, 62, 14],
+        [{id:'folk-revival', mutation:'承袭校园民谣叙事基因，升级为港台唱片工业'}, {id:'city-pop', mutation:'吸收日系高级都会编曲与和声色彩'}],
+        '东方五声抒情旋律 + 港台工业级弦乐与钢琴 + 人声叙事 = 华语黄金流行', '港台黄金唱片工业与 KTV 传唱生态',
+        ['王菲 — 浮躁', '周杰伦 — 范特西'], '钢琴分解和弦温柔托起人声，副歌处由弦乐群瞬间推开情感闸门，承载了一代人的集体记忆。',
+        { bpm: 84, bpmMin: 70, bpmMax: 104, swing: 0.05, rootMidi: 62, drumKit: 'acoustic', bassStyle: 'walking', chordStyle: 'soul',
+          leadOptions: [{id:'piano',label:'抒情钢琴'},{id:'clean_guitar',label:'温暖木吉他'},{id:'flute_pad',label:'东方笛韵'}],
+          starter: [[0,2],[2,3],[4,4],[6,5],[8,4],[10,3],[12,2],[14,1]] }),
+
+      mkG('vaporwave', '蒸汽波', 'Vaporwave', 2011, 'urban_pop', 'tokyo80s', [68, 90, 92, 52],
+        [{id:'city-pop', mutation:'将繁荣明亮的 80s 都市之声降速异化为怀旧幽灵'}, {id:'ambient', mutation:'继承漂浮无重力的空间包裹感'}],
+        '80s City Pop 降速降调 + VHS 磁带磨损 + 粉色落日梦境 = 蒸汽波', '互联网采样拼贴与 Tumblr 赛博怀旧',
+        ['Macintosh Plus', 'Kavinsky'], '熟悉复古旋律被放慢压低，浸在浓重磁带混响里，产生一种既熟悉又遥远的赛博乡愁。',
+        { bpm: 86, bpmMin: 70, bpmMax: 104, swing: 0.06, rootMidi: 56, drumKit: '808', bassStyle: 'synth', chordStyle: 'wash',
+          leadOptions: [{id:'polysynth',label:'VHS 复古合成'},{id:'epiano',label:'降速电钢'},{id:'warm_brass',label:'落日萨克斯'}],
+          starter: [[0,3],[4,5],[8,4],[12,2]] }),
+
+      mkG('hyperpop', '超流行', 'Hyperpop', 2020, 'urban_pop', 'hyper', [96, 100, 48, 86],
+        [{id:'idm', mutation:'将先锋数字声音设计注入极繁流行骨架'}, {id:'punk-rock', mutation:'用数字削波过载延续 DIY 挑衅反叛'}],
+        '200% 泡泡糖旋律 + 液态金属 FM 合成 + 极端数字削波 = 超流行', 'Ableton Live 与 Z 世代原生网络社区',
+        ['SOPHIE', 'Charli XCX — BRAT'], '塑料般闪亮的高频合成器与刻意失真削波的巨型低音剧烈对撞，充满毫无保留的当代活力。',
+        { bpm: 156, bpmMin: 132, bpmMax: 178, swing: 0, rootMidi: 60, drumKit: 'hyper', bassStyle: 'sub808', chordStyle: 'house',
+          leadOptions: [{id:'hyper_lead',label:'液态金属合成'},{id:'bell_pluck',label:'高糖泡泡钟'},{id:'acid_lead',label:'过载方波'}],
+          starter: [[0,4],[2,5],[4,3],[6,5],[8,4],[10,2],[12,5],[14,4]] })
+    ];
+
+    const GENRE_MAP = Object.fromEntries(GENRES.map(g => [g.id, g]));
+    // 自动补全 children 反向引用
+    GENRES.forEach(g => {
+      g.parents.forEach(p => {
+        if (GENRE_MAP[p.id]) GENRE_MAP[p.id].children.push({ id: g.id, mutation: p.mutation });
+      });
+    });
+
+    // 6 条风格串门路线
+    const ROUTES = {
+      fuzz:    { title: '失真与迷雾之路：吉他音墙演化', steps: ['delta-blues', 'psych-rock', 'post-punk', 'shoegaze', 'post-rock'] },
+      groove:  { title: '黑人律动百年脉络', steps: ['delta-blues', 'swing', 'soul', 'funk', 'disco', 'neo-soul'] },
+      machine: { title: '机器与舞池进化史', steps: ['krautrock', 'disco', 'chicago-house', 'detroit-techno', 'dnb', 'idm'] },
+      neon:    { title: '都市霓虹与深夜浪漫', steps: ['bossa-nova', 'city-pop', 'mandopop-90s', 'vaporwave', 'hyperpop'] },
+      space:   { title: '极简与氛围声学空间', steps: ['impressionism', 'minimalism', 'dub', 'ambient', 'trip-hop'] },
+      street:  { title: '街头节拍宇宙', steps: ['funk', 'old-school-hh', 'boom-bap', 'g-funk', 'trap', 'uk-drill'] }
+    };
+
+    /**
+     * ============================================================================
+     * 3. 双模律动粒子背景引擎 (支持主题编舞 + 音符发光球 + Filter Drop 蓄力爆炸)
+     * ============================================================================
+     */
+    class ParticleAtmosphere {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.w = 800; this.h = 600;
+        this.themeKey = 'ecm';
+        this.mode = 'vivid'; // vivid | subtle | minimal
+        this.particles = [];
+        this.ripples = [];
+        this.sparks = [];
+        this.noteOrbs = [];
+        this.time = 0;
+        this.colorPhase = 0;
+        this.beatFlash = 0;
+        this.lastAmbientBeat = 0;
+        this.filterHolding = false;
+        this.initParticles();
+      }
+
+      resize(w, h) {
+        const dpr = window.devicePixelRatio || 1;
+        this.w = Math.max(1, w); this.h = Math.max(1, h);
+        this.canvas.width = Math.round(this.w * dpr);
+        this.canvas.height = Math.round(this.h * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      setTheme(key) {
+        if (this.themeKey === key) return;
+        this.themeKey = key;
+        this.spawnRipple(this.w * 0.5, this.h * 0.5, 0.75);
+      }
+
+      initParticles() {
+        this.particles = [];
+        for (let i = 0; i < 62; i++) {
+          this.particles.push({
+            x: Math.random() * 1400, y: Math.random() * 900,
+            vx: (Math.random() - 0.5) * 0.65, vy: (Math.random() - 0.5) * 0.65,
+            size: 2.2 + Math.random() * 5.2,
+            colorIdx: i % 4, phase: Math.random() * Math.PI * 2,
+            shape: i % 3, bounce: 0, twinkle: 0
+          });
+        }
+      }
+
+      spawnRipple(x, y, strength = 1) {
+        if (this.mode === 'minimal') return;
+        const th = THEMES[this.themeKey];
+        this.ripples.push({
+          x, y, r: 16,
+          maxR: Math.min(this.w, this.h) * (0.28 + strength * 0.28),
+          alpha: (this.mode === 'vivid' ? 0.52 : 0.26) * strength,
+          color: th.palette[Math.floor(this.colorPhase) % 4]
+        });
+        if (this.ripples.length > 14) this.ripples.shift();
+      }
+
+      // 用户弹奏乐垫或旋律音符时，在背景发射一颗带音高与色彩的发光音符球
+      spawnNoteOrb(pitchRatio = 0.5) {
+        if (this.mode === 'minimal') return;
+        const th = THEMES[this.themeKey];
+        const y = this.h * (0.82 - pitchRatio * 0.64);
+        const x = this.w * (0.2 + Math.random() * 0.6);
+        this.noteOrbs.push({
+          x, y, vx: (Math.random() - 0.5) * 2.2, vy: -1.6 - pitchRatio * 1.6,
+          r: 7 + pitchRatio * 7, life: 1.0,
+          color: th.palette[Math.floor(pitchRatio * 3.99) % 4]
+        });
+        if (this.noteOrbs.length > 24) this.noteOrbs.shift();
+      }
+
+      // Filter Drop 松手释放时的爆发冲击波
+      triggerDropRelease() {
+        if (this.mode === 'minimal') return;
+        const cx = this.w * 0.5, cy = this.h * 0.5;
+        this.spawnRipple(cx, cy, 1.45);
+        this.beatFlash = 1.0;
+        this.particles.forEach(p => {
+          const dx = p.x - cx, dy = p.y - cy;
+          const dist = Math.max(20, Math.hypot(dx, dy));
+          p.vx += (dx / dist) * 5.2;
+          p.vy += (dy / dist) * 5.2;
+          p.bounce = 1.6;
+        });
+      }
+
+      onBeat(type, energy = 0.8) {
+        if (this.mode === 'minimal') return;
+        const mul = this.mode === 'vivid' ? 1.0 : 0.48;
+        const th = THEMES[this.themeKey];
+        if (type === 'kick') {
+          this.beatFlash = Math.min(1, this.beatFlash + 0.52 * energy * mul);
+          this.colorPhase = (this.colorPhase + 1) % 4;
+          this.spawnRipple(this.w * (0.25 + Math.random() * 0.5), this.h * (0.25 + Math.random() * 0.5), energy * mul);
+          this.particles.forEach(p => {
+            p.bounce = Math.min(1.8, p.bounce + (0.6 + Math.random() * 0.6) * energy * mul);
+          });
+        } else if (type === 'snare') {
+          const cx = this.w * (0.2 + Math.random() * 0.6), cy = this.h * (0.2 + Math.random() * 0.6);
+          const count = this.mode === 'vivid' ? 9 : 4;
+          for (let i = 0; i < count; i++) {
+            const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+            const spd = (1.8 + Math.random() * 3.0) * mul;
+            this.sparks.push({
+              x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              life: 1.0, size: 2 + Math.random() * 3,
+              color: th.palette[(Math.floor(this.colorPhase) + i) % 4]
+            });
+          }
+        } else if (type === 'hat') {
+          for (let i = 0; i < 10; i++) {
+            const p = this.particles[Math.floor(Math.random() * this.particles.length)];
+            p.twinkle = 1.0 * mul;
+          }
+        }
+      }
+
+      render(nowMs, bpm, isPlaying, bassFFT, midFFT, trebleFFT) {
+        const ctx = this.ctx, w = this.w, h = this.h;
+        const th = THEMES[this.themeKey];
+        const mul = this.mode === 'vivid' ? 1.0 : (this.mode === 'subtle' ? 0.45 : 0);
+
+        if (!isPlaying && this.mode !== 'minimal') {
+          const beatMs = 60000 / Math.max(60, bpm || 100);
+          if (nowMs - this.lastAmbientBeat >= beatMs) {
+            this.lastAmbientBeat = nowMs;
+            this.onBeat('kick', 0.38);
+          }
+        }
+        if (this.mode !== 'minimal') this.time += 0.011 + midFFT * 0.022;
+        this.beatFlash *= 0.91;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = th.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // 文化氛围双光晕
+        const c0 = th.palette[Math.floor(this.colorPhase) % 4];
+        const c1 = th.palette[(Math.floor(this.colorPhase) + 1) % 4];
+        const glowA = (th.dark ? 0.16 : 0.10) + (this.beatFlash * 0.11 + bassFFT * 0.13) * mul;
+
+        const g1 = ctx.createRadialGradient(w * 0.3, h * 0.32, 10, w * 0.3, h * 0.32, Math.max(w, h) * 0.56);
+        g1.addColorStop(0, this.hexAlpha(c0, glowA)); g1.addColorStop(1, 'transparent');
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+
+        const g2 = ctx.createRadialGradient(w * 0.74, h * 0.68, 10, w * 0.74, h * 0.68, Math.max(w, h) * 0.52);
+        g2.addColorStop(0, this.hexAlpha(c1, glowA * 0.85)); g2.addColorStop(1, 'transparent');
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
+
+        if (this.mode === 'minimal') return;
+
+        ctx.globalCompositeOperation = th.dark ? 'lighter' : 'source-over';
+
+        // 冲击波环
+        for (let i = this.ripples.length - 1; i >= 0; i--) {
+          const rp = this.ripples[i];
+          rp.r += (2.6 + bassFFT * 5.2) * (this.mode === 'vivid' ? 1 : 0.7);
+          rp.alpha *= 0.955;
+          if (rp.alpha < 0.015 || rp.r > rp.maxR) { this.ripples.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = this.hexAlpha(rp.color, rp.alpha);
+          ctx.lineWidth = th.style === 'bauhaus' ? 2.2 : 1.4; ctx.stroke();
+        }
+
+        // 动态粒子编舞 (含 Filter Drop 向心蓄力)
+        const cx = w * 0.5, cy = h * 0.5;
+        const spd = 1 + midFFT * 2.0 * mul;
+        for (let i = 0; i < this.particles.length; i++) {
+          const p = this.particles[i];
+          p.bounce *= 0.88; p.twinkle *= 0.86;
+          if (this.filterHolding) {
+            p.vx += (cx - p.x) * 0.0028;
+            p.vy += (cy - p.y) * 0.0028;
+            p.vx *= 0.92; p.vy *= 0.92;
+          } else {
+            p.vx *= 0.985; p.vy *= 0.985;
+            p.vx += Math.cos(this.time * 0.7 + p.phase) * 0.014;
+            p.vy += Math.sin(this.time * 0.7 + p.phase) * 0.014;
+          }
+          p.x += p.vx * spd; p.y += p.vy * spd;
+          if (p.x < -24) p.x = w + 24; if (p.x > w + 24) p.x = -24;
+          if (p.y < -24) p.y = h + 24; if (p.y > h + 24) p.y = -24;
+
+          const col = th.palette[(p.colorIdx + Math.floor(this.colorPhase)) % 4];
+          const rad = p.size * (0.85 + p.bounce * 0.65 + bassFFT * 0.8 * mul + p.twinkle * 0.45);
+          const alpha = (th.dark ? 0.34 : 0.25) + p.bounce * 0.26 + p.twinkle * 0.32 + trebleFFT * 0.18 * mul;
+
+          ctx.fillStyle = this.hexAlpha(col, Math.min(0.86, alpha));
+          ctx.save(); ctx.translate(p.x, p.y);
+          if (th.style === 'bauhaus' || th.style === 'hyper') {
+            ctx.rotate(this.time * 0.5 + p.phase + p.bounce);
+            if (p.shape === 1) { ctx.beginPath(); ctx.moveTo(0, -rad); ctx.lineTo(rad, rad); ctx.lineTo(-rad, rad); ctx.closePath(); ctx.fill(); }
+            else if (p.shape === 2) { ctx.fillRect(-rad * 0.8, -rad * 0.8, rad * 1.6, rad * 1.6); }
+            else { ctx.beginPath(); ctx.arc(0, 0, rad * 0.85, 0, Math.PI * 2); ctx.fill(); }
+          } else if (th.style === 'tokyo80s') {
+            ctx.fillRect(-rad * 2.1, -rad * 0.35, rad * 4.2, rad * 0.7);
+          } else {
+            ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 军鼓火花
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+          const sp = this.sparks[i];
+          sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.94; sp.vy *= 0.94; sp.life -= 0.035;
+          if (sp.life <= 0) { this.sparks.splice(i, 1); continue; }
+          ctx.fillStyle = this.hexAlpha(sp.color, sp.life * 0.82);
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // 用户弹奏触发的发光音符球
+        for (let i = this.noteOrbs.length - 1; i >= 0; i--) {
+          const ob = this.noteOrbs[i];
+          ob.x += ob.vx; ob.y += ob.vy; ob.life -= 0.022;
+          if (ob.life <= 0) { this.noteOrbs.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(ob.x, ob.y, ob.r * (1.2 - ob.life * 0.3), 0, Math.PI * 2);
+          ctx.fillStyle = this.hexAlpha(ob.color, ob.life * 0.78); ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      hexAlpha(hex, a) {
+        const v = hex.replace('#', '');
+        const r = parseInt(v.slice(0, 2), 16), g = parseInt(v.slice(2, 4), 16), b = parseInt(v.slice(4, 6), 16);
+        return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. 零依赖 Web Audio 实时轻创作引擎 (4轨调音台 + 12种乐器 + Filter Drop + 混响)
+     * ============================================================================
+     */
+    class JamStudioEngine {
+      constructor(onBeatCb, onStepCb) {
+        this.onBeatCb = onBeatCb;
+        this.onStepCb = onStepCb;
+        this.ctx = null;
+        this.isPlaying = false;
+        this.demoMode = null;
+        this.step = 0;
+        this.nextTime = 0;
+        this.timer = null;
+
+        this.masterFilter = null;
+        this.reverbSend = null;
+        this.dryGain = null;
+        this.analyser = null;
+        this.trackGains = {};
+        this.noiseBuf = null;
+        this.distCurve = null;
+
+        // 实时混音状态
+        this.volumes = { drums: 0.85, bass: 0.82, chords: 0.72, melody: 0.88 };
+        this.muted = { drums: false, bass: false, chords: false, melody: false };
+        this.reverbAmt = 0.35; // 0..1
+        this.warmthAmt = 0.85; // 0..1 -> Master Lowpass
+        this.dropActive = false;
+
+        this.bassFFT = 0; this.midFFT = 0; this.trebleFFT = 0;
+      }
+
+      init() {
+        if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC();
+
+        this.masterFilter = this.ctx.createBiquadFilter();
+        this.masterFilter.type = 'lowpass';
+        this.masterFilter.frequency.value = 14000;
+        this.masterFilter.Q.value = 0.9;
+
+        const comp = this.ctx.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.ratio.value = 5;
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 256;
+        this.analyser.smoothingTimeConstant = 0.8;
+
+        // 干湿路由 + 程序化立体声混响
+        this.dryGain = this.ctx.createGain();
+        this.dryGain.gain.value = 1.0;
+
+        this.reverbSend = this.ctx.createGain();
+        this.reverbSend.gain.value = this.reverbAmt * 0.75;
+
+        const sr = this.ctx.sampleRate;
+        const convolver = this.ctx.createConvolver();
+        const rLen = Math.floor(sr * 2.0);
+        const rBuf = this.ctx.createBuffer(2, rLen, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = rBuf.getChannelData(ch);
+          for (let i = 0; i < rLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.4);
+        }
+        convolver.buffer = rBuf;
+
+        this.masterFilter.connect(this.dryGain);
+        this.masterFilter.connect(this.reverbSend);
+        this.reverbSend.connect(convolver);
+        this.dryGain.connect(comp);
+        convolver.connect(comp);
+        comp.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        ['drums', 'bass', 'chords', 'melody'].forEach(k => {
+          const g = this.ctx.createGain();
+          g.gain.value = this.muted[k] ? 0 : this.volumes[k];
+          g.connect(this.masterFilter);
+          this.trackGains[k] = g;
+        });
+
+        // 噪声缓冲与失真曲线
+        this.noiseBuf = this.ctx.createBuffer(1, sr * 1.5, sr);
+        const nd = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+        const n = 16384, c = new Float32Array(n), deg = Math.PI / 180;
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          c[i] = ((3 + 65) * x * 20 * deg) / (Math.PI + 65 * Math.abs(x));
+        }
+        this.distCurve = c;
+        this.applyMasterFX();
+      }
+
+      applyTrackGain(k) {
+        if (!this.trackGains[k] || !this.ctx) return;
+        const v = this.muted[k] ? 0 : this.volumes[k];
+        this.trackGains[k].gain.setTargetAtTime(v, this.ctx.currentTime, 0.025);
+      }
+
+      applyMasterFX() {
+        if (!this.ctx || !this.masterFilter) return;
+        const now = this.ctx.currentTime;
+        this.reverbSend.gain.setTargetAtTime(this.reverbAmt * 0.85, now, 0.04);
+        if (this.dropActive) {
+          this.masterFilter.frequency.setTargetAtTime(360, now, 0.09);
+          this.masterFilter.Q.setTargetAtTime(4.2, now, 0.09);
+        } else {
+          const cutoff = 420 * Math.pow(38, this.warmthAmt); // ~420Hz to ~16000Hz
+          this.masterFilter.frequency.setTargetAtTime(cutoff, now, 0.05);
+          this.masterFilter.Q.setTargetAtTime(0.9, now, 0.05);
+        }
+      }
+
+      setDrop(active) {
+        this.init();
+        this.dropActive = active;
+        this.applyMasterFX();
+      }
+
+      start() {
+        this.init();
+        this.demoMode = null;
+        if (!this.isPlaying) {
+          this.isPlaying = true;
+          this.step = 0;
+          this.nextTime = this.ctx.currentTime + 0.04;
+          this.timer = setInterval(() => this.scheduler(), 25);
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        this.demoMode = null;
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        if (this.onStepCb) this.onStepCb(-1);
+      }
+
+      playDemo(key) {
+        this.init();
+        if (this.isPlaying && this.demoMode === key) { this.stop(); return false; }
+        this.demoMode = key;
+        this.step = 0;
+        if (!this.isPlaying) {
+          this.isPlaying = true;
+          this.nextTime = this.ctx.currentTime + 0.04;
+          this.timer = setInterval(() => this.scheduler(), 25);
+        }
+        return true;
+      }
+
+      updateFFT() {
+        if (!this.isPlaying || !this.analyser) {
+          this.bassFFT *= 0.9; this.midFFT *= 0.9; this.trebleFFT *= 0.9;
+          return;
+        }
+        const arr = new Uint8Array(this.analyser.frequencyBinCount);
+        this.analyser.getByteFrequencyData(arr);
+        let b = 0, m = 0, tr = 0;
+        for (let i = 0; i < 6; i++) b += arr[i];
+        for (let i = 6; i < 24; i++) m += arr[i];
+        for (let i = 24; i < 56; i++) tr += arr[i];
+        this.bassFFT = b / (6 * 255);
+        this.midFFT = m / (18 * 255);
+        this.trebleFFT = tr / (32 * 255);
+      }
+
+      midi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+      scheduler() {
+        if (this.demoMode) {
+          const bpm = this.demoMode === 'time_swing' ? 114 : 120;
+          const sw = this.demoMode === 'time_swing' ? 0.36 : 0;
+          while (this.nextTime < this.ctx.currentTime + 0.12) {
+            const d = (60 / bpm) / 4;
+            const off = (this.step % 2 === 1) ? d * sw : 0;
+            this.triggerDemo(this.demoMode, this.step % 16, this.nextTime + off, d);
+            this.nextTime += d;
+            this.step = (this.step + 1) % 32;
+          }
+          return;
+        }
+        const g = GENRE_MAP[state.selectedId];
+        if (!g) return;
+        const ap = g.audioProfile;
+        while (this.nextTime < this.ctx.currentTime + 0.12) {
+          const d = (60 / jam.bpm) / 4;
+          const off = (this.step % 2 === 1) ? d * ap.swing : 0;
+          const s16 = this.step % 16;
+          this.triggerStudioStep(g, s16, this.step, this.nextTime + off, d);
+          const curStep = s16;
+          setTimeout(() => { if (this.isPlaying && this.onStepCb) this.onStepCb(curStep); }, Math.max(0, (this.nextTime - this.ctx.currentTime) * 1000));
+          this.nextTime += d;
+          this.step = (this.step + 1) % 64;
+        }
+      }
+
+      // 基础鼓组与乐器合成原语
+      kick(t, { p1 = 135, p2 = 40, dec = 0.22, gain = 0.78, dist = false } = {}) {
+        const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(p1, t); o.frequency.exponentialRampToValueAtTime(p2, t + Math.min(0.1, dec));
+        g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dec);
+        if (dist) { const s = ctx.createWaveShaper(); s.curve = this.distCurve; o.connect(s); s.connect(g); } else o.connect(g);
+        g.connect(this.trackGains.drums); o.start(t); o.stop(t + dec + 0.02);
+        if (!this.muted.drums && this.onBeatCb) this.onBeatCb('kick', gain);
+      }
+
+      snare(t, { dec = 0.13, gain = 0.45, hp = 1400 } = {}) {
+        const ctx = this.ctx, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = this.noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+        g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dec);
+        src.connect(f); f.connect(g); g.connect(this.trackGains.drums);
+        src.start(t); src.stop(t + dec + 0.02);
+        if (!this.muted.drums && this.onBeatCb) this.onBeatCb('snare', gain);
+      }
+
+      hat(t, { dec = 0.04, gain = 0.18, hp = 7600 } = {}) {
+        const ctx = this.ctx, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = this.noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+        g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dec);
+        src.connect(f); f.connect(g); g.connect(this.trackGains.drums);
+        src.start(t); src.stop(t + dec + 0.02);
+        if (!this.muted.drums && this.onBeatCb) this.onBeatCb('hat', gain);
+      }
+
+      playBassNote(t, m, dur, style) {
+        const ctx = this.ctx, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = (style === 'sub808' || style === 'reggae' || style === 'drone') ? 'sine' : (style === 'walking' ? 'triangle' : 'sawtooth');
+        o.frequency.setValueAtTime(this.midi(m), t);
+        if (style === 'sub808') o.frequency.exponentialRampToValueAtTime(this.midi(m - 12), t + Math.min(0.18, dur));
+        f.type = 'lowpass';
+        const cut = style === 'acid' ? 1400 : (style === 'slap' ? 1100 : (style === 'sub808' || style === 'reggae' ? 260 : 540));
+        f.frequency.setValueAtTime(cut * 1.5, t); f.frequency.exponentialRampToValueAtTime(cut, t + Math.min(0.16, dur));
+        f.Q.value = style === 'acid' ? 9 : (style === 'slap' ? 3.5 : 1);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.55, t + 0.012); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        if (style === 'fuzz' || style === 'acid') { const s = ctx.createWaveShaper(); s.curve = this.distCurve; o.connect(s); s.connect(f); } else o.connect(f);
+        f.connect(g); g.connect(this.trackGains.bass); o.start(t); o.stop(t + dur + 0.03);
+      }
+
+      playChord(t, notes, dur, style) {
+        const ctx = this.ctx, f = ctx.createBiquadFilter(), g = ctx.createGain();
+        f.type = 'lowpass';
+        f.frequency.value = style === 'wash' ? 1800 : (style === 'power' ? 2400 : 2100);
+        const atk = style === 'wash' ? 0.16 : 0.018;
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.14, t + atk); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        if (style === 'power') { const s = ctx.createWaveShaper(); s.curve = this.distCurve; f.connect(s); s.connect(g); } else f.connect(g);
+        g.connect(this.trackGains.chords);
+        notes.forEach((m, i) => {
+          const o = ctx.createOscillator();
+          o.type = (style === 'wash' || style === 'power') ? 'sawtooth' : 'triangle';
+          o.frequency.setValueAtTime(this.midi(m), t);
+          if (style === 'wash') o.detune.value = (i % 2 ? 1 : -1) * 14;
+          o.connect(f); o.start(t); o.stop(t + dur + 0.04);
+        });
+      }
+
+      // 12 种悦耳无刺耳感的主奏音色 (用于旋律画板 + 触控乐垫)
+      playLeadNote(midiNote, leadType, t = null, dur = 0.36) {
+        this.init();
+        const ctx = this.ctx;
+        const now = t !== null ? t : ctx.currentTime;
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+        const f = ctx.createBiquadFilter(), g = ctx.createGain();
+
+        let type1 = 'triangle', type2 = 'sine', cut = 2600, atk = 0.012, det = 4, dist = false, gain = 0.24;
+        if (leadType === 'epiano')       { type1 = 'sine'; type2 = 'triangle'; cut = 2400; atk = 0.01; gain = 0.28; }
+        else if (leadType === 'polysynth'){ type1 = 'sawtooth'; type2 = 'triangle'; cut = 2800; det = 10; gain = 0.18; }
+        else if (leadType === 'clean_guitar'){ type1 = 'triangle'; type2 = 'sawtooth'; cut = 2200; atk = 0.006; gain = 0.22; }
+        else if (leadType === 'fuzz_guitar'){ type1 = 'sawtooth'; type2 = 'square'; cut = 2000; det = 12; dist = true; gain = 0.14; }
+        else if (leadType === 'bell_pluck'){ type1 = 'sine'; type2 = 'triangle'; cut = 4200; atk = 0.004; gain = 0.24; }
+        else if (leadType === 'flute_pad'){ type1 = 'sine'; type2 = 'sine'; cut = 1800; atk = 0.06; gain = 0.26; }
+        else if (leadType === 'warm_brass'){ type1 = 'sawtooth'; type2 = 'triangle'; cut = 1700; atk = 0.04; gain = 0.19; }
+        else if (leadType === 'acid_lead'){ type1 = 'sawtooth'; type2 = 'square'; cut = 2600; f.Q.value = 6; gain = 0.17; }
+        else if (leadType === 'piano')    { type1 = 'triangle'; type2 = 'sine'; cut = 3000; atk = 0.006; gain = 0.26; }
+        else if (leadType === 'kalimba')  { type1 = 'sine'; type2 = 'triangle'; cut = 3400; atk = 0.003; dur *= 0.7; gain = 0.28; }
+        else if (leadType === 'hyper_lead'){ type1 = 'square'; type2 = 'sawtooth'; cut = 4600; det = 16; dist = true; gain = 0.14; }
+        else if (leadType === 'ambient_pad'){ type1 = 'sine'; type2 = 'triangle'; cut = 1500; atk = 0.12; dur *= 1.8; det = 12; gain = 0.2; }
+
+        o.type = type1; o2.type = type2;
+        o.frequency.setValueAtTime(this.midi(midiNote), now);
+        o2.frequency.setValueAtTime(this.midi(leadType === 'bell_pluck' ? midiNote + 12 : midiNote), now);
+        o2.detune.value = det;
+
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(cut * 1.4, now);
+        f.frequency.exponentialRampToValueAtTime(Math.max(400, cut * 0.65), now + dur);
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(gain, now + atk);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        o.connect(f); o2.connect(f);
+        if (dist) { const s = ctx.createWaveShaper(); s.curve = this.distCurve; f.connect(s); s.connect(g); } else f.connect(g);
+        g.connect(this.trackGains.melody);
+        o.start(now); o2.start(now); o.stop(now + dur + 0.04); o2.stop(now + dur + 0.04);
+      }
+
+      triggerStudioStep(g, s16, stepTotal, t, d) {
+        const ap = g.audioProfile;
+        const mood = MOODS[jam.mood];
+        const barIdx = Math.floor(stepTotal / 16) % 4;
+        const chordIntervals = mood.chords[barIdx];
+        const root = ap.rootMidi;
+        const dens = jam.density; // 0: 极简, 1: 经典, 2: 躁动
+
+        // 1. 鼓组 (风格锁定 + 3档密度)
+        const dk = ap.drumKit;
+        if (dk === '909') {
+          if (s16 % 4 === 0) this.kick(t, { p1: 145, dec: 0.2, gain: 0.84 });
+          if (s16 === 4 || s16 === 12) this.snare(t, { dec: 0.14, gain: 0.48 });
+          if (dens >= 1 && s16 % 4 === 2) this.hat(t, { dec: 0.11, gain: 0.2 });
+          if (dens === 2 && s16 % 2 === 1) this.hat(t, { dec: 0.03, gain: 0.13 });
+        } else if (dk === '808' || dk === 'hyper') {
+          if (s16 === 0 || (dens >= 1 && s16 === 10) || (dens === 2 && s16 === 6)) this.kick(t, { p1: 125, p2: 34, dec: 0.28, gain: 0.86, dist: dk === 'hyper' });
+          if (s16 === 8 || (dens === 2 && s16 === 14)) this.snare(t, { dec: 0.13, gain: 0.54, hp: 1600 });
+          if (dens >= 1 && s16 % 2 === 0) this.hat(t, { dec: 0.03, gain: 0.18, hp: 8500 });
+          if (dens === 2) { this.hat(t, { dec: 0.025, gain: 0.14, hp: 9000 }); if (s16 === 6 || s16 === 14) this.hat(t + d * 0.5, { dec: 0.02, gain: 0.13, hp: 9200 }); }
+        } else if (dk === 'dub') {
+          if (s16 === 8) { this.kick(t, { p1: 98, p2: 34, dec: 0.3, gain: 0.8 }); this.snare(t, { dec: 0.18, gain: 0.42 }); }
+          if (dens >= 1 && s16 % 2 === 0) this.hat(t, { dec: 0.04, gain: 0.14 });
+          if (dens === 2 && s16 === 0) this.kick(t, { p1: 96, dec: 0.22, gain: 0.65 });
+        } else if (dk === 'brush') {
+          if (dens >= 1 && (s16 % 4 === 0 || s16 === 3 || s16 === 11)) this.hat(t, { dec: 0.07, gain: 0.16, hp: 5200 });
+          if (s16 === 0 || (dens === 2 && s16 === 8)) this.kick(t, { p1: 98, dec: 0.18, gain: 0.52 });
+          if (dens >= 1 && s16 === 12) this.snare(t, { dec: 0.08, gain: 0.24, hp: 2200 });
+        } else {
+          if (s16 === 0 || (dens >= 1 && s16 === 10) || (dens === 2 && s16 === 6)) this.kick(t, { p1: 128, dec: 0.2, gain: 0.8 });
+          if (s16 === 4 || s16 === 12) this.snare(t, { dec: 0.14, gain: 0.48 });
+          if (dens >= 1 && s16 % 2 === 0) this.hat(t, { dec: 0.04, gain: 0.18 });
+          if (dens === 2 && s16 % 2 === 1) this.hat(t, { dec: 0.03, gain: 0.12 });
+        }
+
+        // 2. 贝斯 (随情绪和弦根音走动)
+        const bassRoot = root - 12 + (chordIntervals[0] % 12);
+        if (s16 === 0 || (dens >= 1 && s16 === 8) || (dens === 2 && (s16 === 6 || s16 === 14))) {
+          const note = s16 === 14 ? bassRoot + 7 : bassRoot;
+          this.playBassNote(t, note, d * (dens === 0 ? 7 : 3.5), ap.bassStyle);
+        }
+
+        // 3. 和声伴奏
+        const chordMidi = chordIntervals.map(iv => root + iv);
+        const cs = ap.chordStyle;
+        if (cs === 'skank') {
+          if (s16 === 4 || s16 === 12) this.playChord(t, chordMidi, d * 1.2, cs);
+        } else if (cs === 'wash') {
+          if (s16 === 0) this.playChord(t, chordMidi, d * 15, cs);
+        } else if (cs === 'house' || cs === 'funk') {
+          if (s16 === 0 || s16 === 6 || s16 === 12) this.playChord(t, chordMidi, d * 2.8, cs);
+        } else {
+          if (s16 === 0 || (dens >= 1 && s16 === 8)) this.playChord(t, chordMidi, d * 6.5, cs);
+        }
+
+        // 4. 旋律画板 6x16 Sequencer 播放
+        for (let r = 0; r < 6; r++) {
+          if (jam.grid[r][s16]) {
+            const scaleIdx = 5 - r; // row 0 is highest note
+            const noteMidi = root + 12 + mood.scale[scaleIdx];
+            this.playLeadNote(noteMidi, jam.leadType, t, d * 2.4);
+            if (!this.muted.melody) atmosphere.spawnNoteOrb(scaleIdx / 5);
+          }
+        }
+      }
+
+      triggerDemo(key, s, t, d) {
+        if (key === 'time_grid') {
+          if (s % 4 === 0) this.kick(t, { p1: 145, dec: 0.2, gain: 0.85 });
+          if (s % 4 === 2) this.hat(t, { dec: 0.08, gain: 0.22 });
+          this.playBassNote(t, 45, d * 0.9, 'acid');
+        } else if (key === 'time_swing') {
+          if (s === 0 || s === 10) this.kick(t, { p1: 112, dec: 0.2, gain: 0.78 });
+          if (s === 4 || s === 12) this.snare(t + 0.016, { dec: 0.12, gain: 0.46 });
+          if (s % 2 === 0 || s === 3) this.hat(t, { dec: 0.06, gain: 0.2 });
+          if (s === 0 || s === 7) this.playChord(t, [60, 64, 67, 71], d * 4, 'jazz');
+        } else if (key === 'space_dry') {
+          const prev = this.reverbAmt; this.reverbAmt = 0; this.applyMasterFX();
+          if (s === 0 || s === 8) this.kick(t, { p1: 120, dec: 0.14, gain: 0.78 });
+          if (s === 4 || s === 12) this.snare(t, { dec: 0.08, gain: 0.5 });
+          if (s % 4 === 0) this.playChord(t, [60, 64, 67], d * 1.4, 'funk');
+          this.reverbAmt = prev;
+        } else if (key === 'space_wet') {
+          const prev = this.reverbAmt; this.reverbAmt = 1.0; this.applyMasterFX();
+          if (s === 0 || s === 8) this.kick(t, { p1: 115, dec: 0.24, gain: 0.7 });
+          if (s === 4 || s === 12) this.snare(t, { dec: 0.2, gain: 0.45 });
+          if (s === 0 || s === 8) this.playChord(t, [60, 64, 67, 71], d * 8, 'wash');
+          this.reverbAmt = prev;
+        } else if (key === 'mat_pure') {
+          const arp = [60, 64, 67, 72, 67, 64, 62, 67];
+          if (s % 2 === 0) this.playLeadNote(arp[(s / 2) % 8], 'piano', t, d * 2.2);
+        } else if (key === 'mat_grit') {
+          const arp = [60, 64, 67, 72, 67, 64, 62, 67];
+          if (s % 2 === 0) this.playLeadNote(arp[(s / 2) % 8], 'fuzz_guitar', t, d * 2.2);
+        } else if (key === 'harm_triad') {
+          const chs = [[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+          if (s % 4 === 0) this.playChord(t, chs[(s / 4) % 4], d * 3.8, 'soul');
+        } else if (key === 'harm_jazz') {
+          const chs = [[60,64,67,71,74],[57,60,64,67,71],[53,57,60,64,67],[55,59,62,65,69]];
+          if (s % 4 === 0) this.playChord(t, chs[(s / 4) % 4], d * 3.8, 'jazz');
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. 应用状态、创作台状态、有界相机与 ResizeObserver
+     * ============================================================================
+     */
+    const bgCanvas = document.getElementById('bg-art-canvas');
+    const mapStage = document.getElementById('map-stage');
+    const mapCanvas = document.getElementById('mapCanvas');
+    const mapCtx = mapCanvas.getContext('2d');
+    const mmCanvas = document.getElementById('minimapCanvas');
+    const mmCtx = mmCanvas.getContext('2d');
+
+    const atmosphere = new ParticleAtmosphere(bgCanvas);
+    const engine = new JamStudioEngine(
+      (type, energy) => atmosphere.onBeat(type, energy),
+      (stepIdx) => updatePlayheadUI(stepIdx)
+    );
+
+    const WORLD_W = 2200, WORLD_H = 1350;
+    const PAD = { left: 130, right: 130, top: 105, bottom: 115 };
+
+    const state = {
+      selectedId: null,
+      hoveredId: null,
+      axis: 'time',
+      familyFilter: 'all',
+      themeSync: true,
+      currentTheme: 'ecm',
+      activeRoute: null,
+      routeIdx: 0,
+      autoTourTimer: null,
+      dockTab: 'jam', // 'jam' | 'archive'
+      stageW: 1000, stageH: 650,
+      zoom: 0.72, targetZoom: 0.72,
+      panX: 0, targetPanX: 0,
+      panY: 0, targetPanY: 0,
+      minZoom: 0.45, maxZoom: 2.4,
+      nodePos: {}
+    };
+
+    // 轻创作台实时状态
+    const jam = {
+      bpm: 116,
+      mood: 'bright',
+      density: 1, // 0, 1, 2
+      leadType: 'epiano',
+      melodyMode: 'seq', // 'seq' | 'pad'
+      overdub: false,
+      currentStep: -1,
+      grid: Array.from({ length: 6 }, () => Array(16).fill(false))
+    };
+
+    const ERA_ANCHORS = [
+      [1930, 0.00], [1945, 0.12], [1958, 0.24], [1968, 0.38],
+      [1976, 0.52], [1986, 0.66], [1994, 0.79], [2008, 0.90], [2020, 1.00]
+    ];
+    function yearToNorm(yr) {
+      if (yr <= ERA_ANCHORS[0][0]) return 0;
+      if (yr >= ERA_ANCHORS[ERA_ANCHORS.length - 1][0]) return 1;
+      for (let i = 0; i < ERA_ANCHORS.length - 1; i++) {
+        const [y0, n0] = ERA_ANCHORS[i], [y1, n1] = ERA_ANCHORS[i + 1];
+        if (yr >= y0 && yr <= y1) return n0 + ((yr - y0) / (y1 - y0)) * (n1 - n0);
+      }
+      return 0.5;
+    }
+
+    function getTargetWorldPos(g) {
+      const x = PAD.left + yearToNorm(g.year) * (WORLD_W - PAD.left - PAD.right);
+      const y = PAD.top + ((100 - g[state.axis]) / 100) * (WORLD_H - PAD.top - PAD.bottom);
+      return { x, y };
+    }
+    GENRES.forEach(g => { state.nodePos[g.id] = getTargetWorldPos(g); });
+
+    function computeMinZoom() {
+      state.minZoom = Math.min(state.stageW / WORLD_W, state.stageH / WORLD_H) * 0.88;
+      return state.minZoom;
+    }
+    function clampTargetCamera() {
+      computeMinZoom();
+      state.targetZoom = Math.max(state.minZoom, Math.min(state.maxZoom, state.targetZoom));
+      const sw = WORLD_W * state.targetZoom, sh = WORLD_H * state.targetZoom, margin = 120;
+      if (sw <= state.stageW) state.targetPanX = (state.stageW - sw) / 2;
+      else state.targetPanX = Math.min(margin, Math.max(state.stageW - sw - margin, state.targetPanX));
+      if (sh <= state.stageH) state.targetPanY = (state.stageH - sh) / 2;
+      else state.targetPanY = Math.min(margin, Math.max(state.stageH - sh - margin, state.targetPanY));
+    }
+    function fitAll(instant = false) {
+      const z = Math.min(state.stageW / WORLD_W, state.stageH / WORLD_H) * 0.90;
+      state.targetZoom = Math.max(computeMinZoom(), Math.min(state.maxZoom, z));
+      state.targetPanX = (state.stageW - WORLD_W * state.targetZoom) / 2;
+      state.targetPanY = (state.stageH - WORLD_H * state.targetZoom) / 2;
+      clampTargetCamera();
+      if (instant) { state.zoom = state.targetZoom; state.panX = state.targetPanX; state.panY = state.targetPanY; }
+    }
+    function focusNode(id, desiredZoom = null) {
+      const g = GENRE_MAP[id];
+      if (!g) return;
+      const p = getTargetWorldPos(g);
+      if (desiredZoom !== null) state.targetZoom = Math.max(state.minZoom, Math.min(state.maxZoom, desiredZoom));
+      else if (state.targetZoom < 0.92) state.targetZoom = Math.min(state.maxZoom, 1.12);
+      state.targetPanX = state.stageW / 2 - p.x * state.targetZoom;
+      state.targetPanY = state.stageH / 2 - p.y * state.targetZoom;
+      clampTargetCamera();
+    }
+    function zoomAtPoint(factor, sx, sy) {
+      const oldZ = state.targetZoom;
+      const newZ = Math.max(computeMinZoom(), Math.min(state.maxZoom, oldZ * factor));
+      const wx = (sx - state.targetPanX) / oldZ, wy = (sy - state.targetPanY) / oldZ;
+      state.targetZoom = newZ;
+      state.targetPanX = sx - wx * newZ; state.targetPanY = sy - wy * newZ;
+      clampTargetCamera();
+    }
+
+    const stageObserver = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        if (width < 10 || height < 10) continue;
+        state.stageW = width; state.stageH = height;
+        const dpr = window.devicePixelRatio || 1;
+        atmosphere.resize(width, height);
+        mapCanvas.width = Math.round(width * dpr); mapCanvas.height = Math.round(height * dpr);
+        mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mmCanvas.width = Math.round(176 * dpr); mmCanvas.height = Math.round(106 * dpr);
+        mmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (state.selectedId) focusNode(state.selectedId);
+        else clampTargetCamera();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 6. 60fps 地图、缩略雷达与创作台频谱渲染
+     * ============================================================================
+     */
+    function getCss(v) { return getComputedStyle(document.body).getPropertyValue(v).trim(); }
+
+    function drawMap() {
+      const ctx = mapCtx;
+      ctx.clearRect(0, 0, state.stageW, state.stageH);
+      state.zoom += (state.targetZoom - state.zoom) * 0.16;
+      state.panX += (state.targetPanX - state.panX) * 0.16;
+      state.panY += (state.targetPanY - state.panY) * 0.16;
+      document.getElementById('zoomPct').textContent = Math.round(state.zoom * 100) + '%';
+
+      GENRES.forEach(g => {
+        const tgt = getTargetWorldPos(g), cur = state.nodePos[g.id];
+        cur.x += (tgt.x - cur.x) * 0.14; cur.y += (tgt.y - cur.y) * 0.14;
+      });
+
+      const ink = getCss('--ink'), muted = getCss('--muted'), border = getCss('--border');
+      const accent = getCss('--accent'), accent2 = getCss('--accent-2');
+      const nodeBg = getCss('--node-bg'), nodeStroke = getCss('--node-stroke');
+
+      ctx.save();
+      ctx.translate(state.panX, state.panY);
+      ctx.scale(state.zoom, state.zoom);
+
+      // 年代网格线
+      ctx.strokeStyle = border; ctx.lineWidth = 1 / state.zoom;
+      [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(yr => {
+        const x = PAD.left + yearToNorm(yr) * (WORLD_W - PAD.left - PAD.right);
+        ctx.beginPath(); ctx.moveTo(x, PAD.top - 16); ctx.lineTo(x, WORLD_H - PAD.bottom + 16); ctx.stroke();
+        ctx.fillStyle = muted;
+        ctx.font = `600 ${Math.max(11, 12 / state.zoom)}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(yr + 's', x, WORLD_H - PAD.bottom + 40);
+      });
+
+      const focusId = state.hoveredId || state.selectedId;
+      const focus = focusId ? GENRE_MAP[focusId] : null;
+      const routeSteps = state.activeRoute ? ROUTES[state.activeRoute].steps : [];
+
+      // 基因演变连线
+      GENRES.forEach(g => {
+        const p1 = state.nodePos[g.id];
+        g.children.forEach(ch => {
+          const target = GENRE_MAP[ch.id];
+          if (!target) return;
+          const p2 = state.nodePos[target.id];
+          const cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - 30;
+          const isParentEdge = focus && focus.parents.some(x => x.id === g.id) && target.id === focus.id;
+          const isChildEdge = focus && g.id === focus.id && focus.children.some(x => x.id === target.id);
+          let isRouteEdge = false;
+          for (let i = 0; i < routeSteps.length - 1; i++) {
+            if (routeSteps[i] === g.id && routeSteps[i + 1] === target.id) isRouteEdge = true;
+          }
+
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
+          if (isRouteEdge || isParentEdge) {
+            ctx.strokeStyle = '#E09F3E'; ctx.lineWidth = 2.8 / state.zoom; ctx.globalAlpha = 0.95;
+          } else if (isChildEdge) {
+            ctx.strokeStyle = accent2; ctx.lineWidth = 2.5 / state.zoom; ctx.setLineDash([7 / state.zoom, 5 / state.zoom]); ctx.globalAlpha = 0.95;
+          } else {
+            ctx.strokeStyle = ink; ctx.lineWidth = 1.0 / state.zoom; ctx.globalAlpha = (focus || state.activeRoute) ? 0.08 : 0.16;
+          }
+          ctx.stroke(); ctx.restore();
+        });
+      });
+
+      // 45 个流派节点
+      GENRES.forEach(g => {
+        const p = state.nodePos[g.id], fam = FAMILIES[g.family];
+        const isSel = g.id === state.selectedId, isHov = g.id === state.hoveredId;
+        const isParent = focus && focus.parents.some(x => x.id === g.id);
+        const isChild = focus && focus.children.some(x => x.id === g.id);
+        const isPeer = focus && !isSel && !isParent && !isChild && Math.abs(g.year - focus.year) <= 5;
+        const inRoute = routeSteps.includes(g.id);
+
+        let alpha = 1;
+        if (state.familyFilter !== 'all' && g.family !== state.familyFilter && !isSel) alpha = 0.14;
+        else if (state.activeRoute) alpha = inRoute ? 1 : 0.18;
+        else if (focus && !isSel && !isHov && !isParent && !isChild && !isPeer) alpha = 0.24;
+
+        ctx.save(); ctx.globalAlpha = alpha;
+        const r = (isSel ? 11.5 : (isHov || inRoute ? 9.5 : 7.5)) / Math.pow(state.zoom, 0.35);
+
+        if (isSel || isPeer) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, r + (isSel ? 7 + engine.bassFFT * 10 : 5), 0, Math.PI * 2);
+          ctx.strokeStyle = isSel ? accent : accent2;
+          ctx.lineWidth = (isSel ? 2.2 : 1.3) / state.zoom; ctx.stroke();
+        }
+
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fam.color; ctx.fill();
+        ctx.strokeStyle = nodeStroke; ctx.lineWidth = 2.2 / state.zoom; ctx.stroke();
+
+        const fs = (isSel || isHov ? 13.5 : 11.5) / Math.pow(state.zoom, 0.38);
+        ctx.font = `${isSel || isHov ? '700' : '600'} ${fs}px "Noto Sans SC", sans-serif`;
+        const tw = ctx.measureText(g.name).width;
+        const px = 6 / state.zoom, py = 3 / state.zoom;
+        ctx.fillStyle = nodeBg;
+        ctx.beginPath(); ctx.roundRect(p.x - tw / 2 - px, p.y - r - fs - py * 2.2, tw + px * 2, fs + py * 1.6, 5 / state.zoom);
+        ctx.fill();
+        ctx.fillStyle = ink; ctx.textAlign = 'center';
+        ctx.fillText(g.name, p.x, p.y - r - py * 1.4);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function drawMinimap() {
+      const mw = 176, mh = 106, sx = mw / WORLD_W, sy = mh / WORLD_H;
+      mmCtx.clearRect(0, 0, mw, mh);
+      GENRES.forEach(g => {
+        const p = state.nodePos[g.id], isSel = g.id === state.selectedId;
+        mmCtx.beginPath(); mmCtx.arc(p.x * sx, p.y * sy, isSel ? 3.3 : 1.8, 0, Math.PI * 2);
+        mmCtx.fillStyle = isSel ? getCss('--accent') : FAMILIES[g.family].color;
+        mmCtx.fill();
+      });
+      const vx = (-state.panX / state.zoom) * sx, vy = (-state.panY / state.zoom) * sy;
+      const vw = (state.stageW / state.zoom) * sx, vh = (state.stageH / state.zoom) * sy;
+      mmCtx.strokeStyle = getCss('--accent'); mmCtx.lineWidth = 1.6;
+      mmCtx.fillStyle = getCss('--accent-soft');
+      mmCtx.fillRect(vx, vy, vw, vh); mmCtx.strokeRect(vx, vy, vw, vh);
+    }
+
+    function drawDockViz() {
+      const c = document.getElementById('dockVizCanvas');
+      if (!c || !document.body.classList.contains('dock-open')) return;
+      const dpr = window.devicePixelRatio || 1;
+      const r = c.parentElement.getBoundingClientRect();
+      if (r.width < 10) return;
+      if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, r.width, r.height);
+
+      const accent = getCss('--accent'), sec = getCss('--accent-2');
+      let freq = new Uint8Array(36);
+      if (engine.isPlaying && engine.analyser) {
+        freq = new Uint8Array(engine.analyser.frequencyBinCount);
+        engine.analyser.getByteFrequencyData(freq);
+      } else {
+        const t = Date.now() * 0.0028;
+        for (let i = 0; i < 36; i++) freq[i] = 14 + Math.sin(i * 0.4 + t) * 10;
+      }
+      const bars = 32, bw = (r.width - 12) / bars;
+      for (let i = 0; i < bars; i++) {
+        const bh = Math.max(3, (freq[i] / 255) * (r.height - 8));
+        ctx.fillStyle = i % 3 === 0 ? sec : accent;
+        ctx.fillRect(6 + i * bw, r.height - bh - 4, bw - 2, bh);
+      }
+    }
+
+    function mainLoop(nowMs) {
+      requestAnimationFrame(mainLoop);
+      engine.updateFFT();
+      atmosphere.render(nowMs, jam.bpm, engine.isPlaying, engine.bassFFT, engine.midFFT, engine.trebleFFT);
+      drawMap();
+      drawMinimap();
+      drawDockViz();
+    }
+
+    /**
+     * ============================================================================
+     * 7. 流派专属即时轻创作台 (Genre-Locked Studio Console) 渲染与交互
+     * ============================================================================
+     */
+    function applyTheme(themeKey) {
+      const target = state.themeSync ? themeKey : 'ecm';
+      state.currentTheme = target;
+      document.body.setAttribute('data-theme', target);
+      atmosphere.setTheme(target);
+    }
+
+    function loadGenreIntoJam(g) {
+      const ap = g.audioProfile;
+      jam.bpm = ap.bpm;
+      jam.mood = 'bright';
+      jam.density = 1;
+      jam.leadType = ap.leadOptions[0].id;
+      jam.grid = Array.from({ length: 6 }, () => Array(16).fill(false));
+      ap.starter.forEach(([step, noteIdx]) => {
+        const row = Math.max(0, Math.min(5, 5 - noteIdx));
+        if (step >= 0 && step < 16) jam.grid[row][step] = true;
+      });
+    }
+
+    function generateCatchyMelody() {
+      jam.grid = Array.from({ length: 6 }, () => Array(16).fill(false));
+      const hooks = [0, 2, 3, 4, 6, 8, 10, 12, 14];
+      let prevRow = 3;
+      hooks.forEach(s => {
+        if (Math.random() < 0.62) {
+          const delta = Math.floor(Math.random() * 3) - 1;
+          prevRow = Math.max(0, Math.min(5, prevRow + delta));
+          jam.grid[prevRow][s] = true;
+        }
+      });
+      if (!jam.grid.some(r => r.some(Boolean))) jam.grid[2][0] = jam.grid[1][6] = jam.grid[3][12] = true;
+    }
+
+    function mutateMelody() {
+      for (let i = 0; i < 3; i++) {
+        const r = Math.floor(Math.random() * 6), s = Math.floor(Math.random() * 16);
+        jam.grid[r][s] = !jam.grid[r][s];
+      }
+    }
+
+    function buildVinylSVG(g) {
+      const th = THEMES[g.theme], [c0, c1, c2] = th.palette;
+      return `<svg viewBox="0 0 80 80" width="56" height="56">
+        <circle cx="40" cy="40" r="39" fill="#151518"/>
+        <circle cx="40" cy="40" r="33" fill="none" stroke="${c0}" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="40" cy="40" r="27" fill="none" stroke="${c1}" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="40" cy="40" r="21" fill="none" stroke="${c2}" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="40" cy="40" r="15" fill="${c0}"/>
+        <path d="M40 25 A15 15 0 0 1 55 40 L40 40 Z" fill="${c1}"/>
+        <circle cx="40" cy="40" r="4" fill="#151518"/>
+      </svg>`;
+    }
+
+    function selectGenre(id, shouldFocus = true) {
+      const g = GENRE_MAP[id];
+      if (!g) return;
+      document.getElementById('onboardChip').classList.add('hidden');
+      const changed = state.selectedId !== id;
+      state.selectedId = id;
+      document.body.classList.add('dock-open');
+      applyTheme(g.theme);
+      if (changed) loadGenreIntoJam(g);
+      renderInspector(g);
+      if (shouldFocus) setTimeout(() => focusNode(id), 40);
+      if (state.activeRoute) {
+        const idx = ROUTES[state.activeRoute].steps.indexOf(id);
+        if (idx !== -1) { state.routeIdx = idx; renderTourHud(); }
+      }
+    }
+
+    function updatePlayheadUI(stepIdx) {
+      jam.currentStep = stepIdx;
+      document.querySelectorAll('.seq-cell.playhead').forEach(el => el.classList.remove('playhead'));
+      if (stepIdx >= 0) {
+        document.querySelectorAll(`.seq-cell[data-s="${stepIdx}"]`).forEach(el => el.classList.add('playhead'));
+      }
+    }
+
+    function renderInspector(g) {
+      const fam = FAMILIES[g.family], ap = g.audioProfile;
+      const isPlay = engine.isPlaying && !engine.demoMode;
+
+      // Sticky Top Header
+      document.getElementById('dockSticky').innerHTML = `
+        <div class="dock-top-row">
+          <div class="vinyl-cover ${isPlay ? 'spinning' : ''}">${buildVinylSVG(g)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="width:7px;height:7px;border-radius:50%;background:${fam.color};display:inline-block;"></span>
+              <span class="font-mono" style="font-size:0.62rem;color:var(--muted);">${fam.name} · ${g.year}</span>
+            </div>
+            <h2 class="font-serif" style="font-size:1.22rem;line-height:1.18;margin-top:1px;">${g.name}</h2>
+            <div class="font-mono" style="font-size:0.65rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.en}</div>
+          </div>
+          <button id="dockCloseBtn" class="mini-act-btn" title="收起面板">✕</button>
+        </div>
+
+        <div class="formula-pill">✦ ${g.formula}</div>
+
+        <div class="transport-bar">
+          <button id="playMainBtn" class="btn-play-main">${isPlay ? '⏸ 暂停演奏' : '▶ 试听 & 开玩'}</button>
+          <div class="bpm-stepper" title="安全速度范围: ${ap.bpmMin}–${ap.bpmMax} BPM">
+            <button id="bpmDown" class="bpm-btn">−</button>
+            <span class="bpm-val" id="bpmVal">${jam.bpm} BPM</span>
+            <button id="bpmUp" class="bpm-btn">＋</button>
+          </div>
+          <button id="diceBtn" class="mini-act-btn" title="随机组合情绪、音色与新旋律">🎲 摇一摇</button>
+          <button id="resetBtn" class="mini-act-btn" title="还原该流派招牌原味">↺ 原味</button>
+        </div>
+
+        <div class="viz-strip"><canvas id="dockVizCanvas"></canvas></div>
+
+        <div class="dock-tabs">
+          <button class="dock-tab ${state.dockTab === 'jam' ? 'active' : ''}" data-dtab="jam">🎹 轻创作台</button>
+          <button class="dock-tab ${state.dockTab === 'archive' ? 'active' : ''}" data-dtab="archive">🧭 流派档案</button>
+        </div>
+      `;
+
+      // Bind Sticky Events
+      document.getElementById('dockCloseBtn').addEventListener('click', () => {
+        document.body.classList.remove('dock-open');
+        state.selectedId = null;
+      });
+      document.getElementById('playMainBtn').addEventListener('click', () => {
+        if (engine.isPlaying && !engine.demoMode) engine.stop();
+        else engine.start();
+        renderInspector(g);
+      });
+      document.getElementById('bpmDown').addEventListener('click', () => {
+        jam.bpm = Math.max(ap.bpmMin, jam.bpm - 4);
+        document.getElementById('bpmVal').textContent = jam.bpm + ' BPM';
+      });
+      document.getElementById('bpmUp').addEventListener('click', () => {
+        jam.bpm = Math.min(ap.bpmMax, jam.bpm + 4);
+        document.getElementById('bpmVal').textContent = jam.bpm + ' BPM';
+      });
+      document.getElementById('diceBtn').addEventListener('click', () => {
+        const moodKeys = Object.keys(MOODS);
+        jam.mood = moodKeys[Math.floor(Math.random() * moodKeys.length)];
+        jam.density = Math.floor(Math.random() * 3);
+        jam.leadType = ap.leadOptions[Math.floor(Math.random() * ap.leadOptions.length)].id;
+        generateCatchyMelody();
+        if (!engine.isPlaying) engine.start();
+        renderInspector(g);
+      });
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        loadGenreIntoJam(g);
+        renderInspector(g);
+      });
+      document.querySelectorAll('.dock-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dockTab = btn.dataset.dtab;
+          renderInspector(g);
+        });
+      });
+
+      if (state.dockTab === 'jam') renderJamTab(g);
+      else renderArchiveTab(g);
+    }
+
+    function renderJamTab(g) {
+      const ap = g.audioProfile;
+      const scroll = document.getElementById('dockScroll');
+
+      scroll.innerHTML = `
+        <!-- 1. 情绪与和声色彩 -->
+        <div class="studio-card">
+          <div class="kicker"><span>🎭 情绪与和声色彩</span><span>零错音音阶锁定</span></div>
+          <div class="mood-grid">
+            ${Object.entries(MOODS).map(([k, m]) => `
+              <button class="mood-btn ${jam.mood === k ? 'active' : ''}" data-mood="${k}">${m.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 2. 节奏密度 & 主奏配器 -->
+        <div class="studio-card">
+          <div class="kicker"><span>🥁 节奏密度 (风格锁定)</span></div>
+          <div class="seg-row">
+            ${['极简留白', '经典招牌', '躁动推进'].map((lbl, i) => `
+              <button class="seg-btn ${jam.density === i ? 'active' : ''}" data-dens="${i}">${lbl}</button>
+            `).join('')}
+          </div>
+          <div class="kicker" style="margin-top:4px;"><span>🎹 主奏配器 (${g.name} 专属)</span></div>
+          <div class="seg-row">
+            ${ap.leadOptions.map(opt => `
+              <button class="seg-btn ${jam.leadType === opt.id ? 'active' : ''}" data-lead="${opt.id}">${opt.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 3. 零门槛旋律创作区 -->
+        <div class="studio-card">
+          <div class="kicker">
+            <span>✨ 零门槛旋律创作</span>
+            <div class="melody-mode-tabs">
+              <button class="mm-tab ${jam.melodyMode === 'seq' ? 'active' : ''}" data-mm="seq">🎨 像素画板</button>
+              <button class="mm-tab ${jam.melodyMode === 'pad' ? 'active' : ''}" data-mm="pad">🎹 触控垫(A-K)</button>
+            </div>
+          </div>
+
+          ${jam.melodyMode === 'seq' ? `
+            <div class="seq-wrap" id="seqWrap">
+              ${jam.grid.map((row, r) => `
+                <div class="seq-row">
+                  <span class="seq-lbl">${SEQ_LABELS[r]}</span>
+                  ${row.map((on, s) => `
+                    <div class="seq-cell ${Math.floor(s / 4) % 2 === 1 ? 'beat-alt' : ''} ${on ? 'on' : ''} ${jam.currentStep === s ? 'playhead' : ''}" data-r="${r}" data-s="${s}"></div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+            <div class="seq-actions">
+              <button id="autoMelBtn" class="seq-act-btn">✨ 帮我写一句</button>
+              <button id="mutMelBtn" class="seq-act-btn">🔁 变奏微调</button>
+              <button id="clrMelBtn" class="seq-act-btn">🧹 清空</button>
+            </div>
+          ` : `
+            <div class="pad-grid" id="padGrid">
+              ${PAD_KEYS.map((k, i) => `
+                <button class="jam-pad" data-pad="${i}">
+                  <span class="pad-key">${k}</span>
+                  <span class="pad-note">音 ${i + 1}</span>
+                </button>
+              `).join('')}
+            </div>
+            <button id="overdubBtn" class="overdub-btn ${jam.overdub ? 'recording' : ''}">
+              ${jam.overdub ? '🔴 正在录制进循环 (点击停止)' : '⚪ 边弹边录进循环 (Overdub)'}
+            </button>
+          `}
+        </div>
+
+        <!-- 4. 声音拆解调音台 & 听感魔法 -->
+        <div class="studio-card">
+          <div class="kicker"><span>🎚️ 声音拆解调音台</span><span>点击图标静音</span></div>
+          <div class="mixer-grid">
+            ${[['drums','🥁 鼓点'],['bass','🎸 贝斯'],['chords','🎹 和声'],['melody','✨ 旋律']].map(([k, lbl]) => `
+              <div class="ch-strip">
+                <button class="ch-mute ${engine.muted[k] ? 'muted' : ''}" data-mute="${k}">${lbl}</button>
+                <input type="range" class="ch-slider" min="0" max="100" value="${Math.round(engine.volumes[k] * 100)}" data-vol="${k}" />
+                <span class="ch-val">${Math.round(engine.volumes[k] * 100)}%</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="fx-row">
+            <div class="fx-box">
+              <div class="fx-lbl"><span>🌌 空间混响</span><span class="font-mono" id="revVal">${Math.round(engine.reverbAmt * 100)}%</span></div>
+              <input type="range" id="revSlider" class="ch-slider" min="0" max="100" value="${Math.round(engine.reverbAmt * 100)}" />
+            </div>
+            <div class="fx-box">
+              <div class="fx-lbl"><span>📼 复古暖度</span><span class="font-mono" id="warmVal">${Math.round(engine.warmthAmt * 100)}%</span></div>
+              <input type="range" id="warmSlider" class="ch-slider" min="0" max="100" value="${Math.round(engine.warmthAmt * 100)}" />
+            </div>
+          </div>
+
+          <button id="dropBtn" class="drop-btn">⚡ 长按闷音蓄力 (Filter Drop)</button>
+        </div>
+      `;
+
+      // 绑定情绪、密度、音色
+      scroll.querySelectorAll('.mood-btn').forEach(b => b.addEventListener('click', () => { jam.mood = b.dataset.mood; renderJamTab(g); }));
+      scroll.querySelectorAll('[data-dens]').forEach(b => b.addEventListener('click', () => { jam.density = Number(b.dataset.dens); renderJamTab(g); }));
+      scroll.querySelectorAll('[data-lead]').forEach(b => b.addEventListener('click', () => {
+        jam.leadType = b.dataset.lead;
+        engine.playLeadNote(ap.rootMidi + 12 + MOODS[jam.mood].scale[2], jam.leadType);
+        renderJamTab(g);
+      }));
+      scroll.querySelectorAll('.mm-tab').forEach(b => b.addEventListener('click', () => { jam.melodyMode = b.dataset.mm; renderJamTab(g); }));
+
+      // 绑定 6x16 像素画板 (支持点击 + 拖拽涂抹)
+      if (jam.melodyMode === 'seq') {
+        let painting = false, paintVal = true;
+        const toggleCell = (el, forceVal = null) => {
+          const r = Number(el.dataset.r), s = Number(el.dataset.s);
+          const next = forceVal !== null ? forceVal : !jam.grid[r][s];
+          if (jam.grid[r][s] === next) return;
+          jam.grid[r][s] = next;
+          el.classList.toggle('on', next);
+          if (next) {
+            const idx = 5 - r;
+            engine.playLeadNote(ap.rootMidi + 12 + MOODS[jam.mood].scale[idx], jam.leadType);
+            atmosphere.spawnNoteOrb(idx / 5);
+          }
+        };
+        scroll.querySelectorAll('.seq-cell').forEach(el => {
+          el.addEventListener('mousedown', e => {
+            e.preventDefault();
+            painting = true;
+            paintVal = !jam.grid[Number(el.dataset.r)][Number(el.dataset.s)];
+            toggleCell(el, paintVal);
+          });
+          el.addEventListener('mouseenter', () => { if (painting) toggleCell(el, paintVal); });
+        });
+        window.addEventListener('mouseup', () => { painting = false; }, { once: false });
+
+        document.getElementById('autoMelBtn').addEventListener('click', () => { generateCatchyMelody(); renderJamTab(g); });
+        document.getElementById('mutMelBtn').addEventListener('click', () => { mutateMelody(); renderJamTab(g); });
+        document.getElementById('clrMelBtn').addEventListener('click', () => { jam.grid = Array.from({ length: 6 }, () => Array(16).fill(false)); renderJamTab(g); });
+      } else {
+        scroll.querySelectorAll('.jam-pad').forEach(btn => {
+          const fire = () => triggerPad(Number(btn.dataset.pad), btn);
+          btn.addEventListener('mousedown', e => { e.preventDefault(); fire(); });
+          btn.addEventListener('touchstart', e => { e.preventDefault(); fire(); }, { passive: false });
+        });
+        document.getElementById('overdubBtn').addEventListener('click', () => {
+          jam.overdub = !jam.overdub;
+          if (jam.overdub && !engine.isPlaying) { engine.start(); renderInspector(g); }
+          else renderJamTab(g);
+        });
+      }
+
+      // 绑定 4 轨调音台与 2 个氛围滑块
+      scroll.querySelectorAll('.ch-mute').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.mute;
+        engine.muted[k] = !engine.muted[k];
+        engine.applyTrackGain(k);
+        b.classList.toggle('muted', engine.muted[k]);
+      }));
+      scroll.querySelectorAll('[data-vol]').forEach(inp => inp.addEventListener('input', () => {
+        const k = inp.dataset.vol;
+        engine.volumes[k] = Number(inp.value) / 100;
+        engine.applyTrackGain(k);
+        inp.nextElementSibling.textContent = inp.value + '%';
+      }));
+      document.getElementById('revSlider').addEventListener('input', e => {
+        engine.reverbAmt = Number(e.target.value) / 100;
+        engine.applyMasterFX();
+        document.getElementById('revVal').textContent = e.target.value + '%';
+      });
+      document.getElementById('warmSlider').addEventListener('input', e => {
+        engine.warmthAmt = Number(e.target.value) / 100;
+        engine.applyMasterFX();
+        document.getElementById('warmVal').textContent = e.target.value + '%';
+      });
+
+      // 绑定 Filter Drop 蓄力按钮
+      const dropBtn = document.getElementById('dropBtn');
+      const startDrop = (e) => {
+        e.preventDefault();
+        dropBtn.classList.add('holding');
+        atmosphere.filterHolding = true;
+        engine.setDrop(true);
+      };
+      const endDrop = () => {
+        if (!atmosphere.filterHolding) return;
+        dropBtn.classList.remove('holding');
+        atmosphere.filterHolding = false;
+        engine.setDrop(false);
+        atmosphere.triggerDropRelease();
+      };
+      dropBtn.addEventListener('mousedown', startDrop);
+      dropBtn.addEventListener('touchstart', startDrop, { passive: false });
+      window.addEventListener('mouseup', endDrop);
+      window.addEventListener('touchend', endDrop);
+    }
+
+    function triggerPad(padIdx, btnEl = null) {
+      const g = GENRE_MAP[state.selectedId];
+      if (!g) return;
+      const ap = g.audioProfile;
+      const scale = MOODS[jam.mood].scale;
+      const midi = ap.rootMidi + 12 + scale[padIdx % scale.length];
+      engine.playLeadNote(midi, jam.leadType);
+      atmosphere.spawnNoteOrb(padIdx / 7);
+
+      const el = btnEl || document.querySelector(`.jam-pad[data-pad="${padIdx}"]`);
+      if (el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 150); }
+
+      // 边弹边录进循环 (量化写入最近 16 分音符)
+      if (jam.overdub && engine.isPlaying && jam.currentStep >= 0) {
+        const row = Math.max(0, Math.min(5, 5 - Math.min(5, padIdx)));
+        jam.grid[row][jam.currentStep] = true;
+      }
+    }
+
+    function renderArchiveTab(g) {
+      const scroll = document.getElementById('dockScroll');
+      const peers = GENRES.filter(x => x.id !== g.id && Math.abs(x.year - g.year) <= 5).slice(0, 5);
+
+      scroll.innerHTML = `
+        <div class="studio-card">
+          <div class="kicker"><span>⚡ 在哪儿听最对味（诞生名场面）</span></div>
+          <div style="font-size:0.76rem;line-height:1.5;">${g.catalyst}</div>
+        </div>
+
+        <div class="studio-card">
+          <div class="kicker"><span>🧭 风味成分表（4维听感雷达）</span><span>0–100</span></div>
+          ${[
+            ['节拍驱动 (自由摇摆 ↔ 舞池精准)', g.time],
+            ['音色质地 (原声木质 ↔ 电子合成)', g.texture],
+            ['空间景深 (贴耳干脆 ↔ 迷雾沉浸)', g.space],
+            ['情绪张力 (明快舒展 ↔ 暗涌张力)', g.harmony]
+          ].map(([lbl, val]) => `
+            <div>
+              <div class="dna-row-top"><strong>${lbl}</strong><span class="font-mono">${val}</span></div>
+              <div class="dna-track"><div class="dna-fill" style="width:${val}%;"></div></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="studio-card">
+          <div class="kicker"><span>🎧 唱片店私藏笔记</span></div>
+          <p style="font-size:0.76rem;line-height:1.6;">${g.criticNote}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
+            ${g.artists.map(a => `<span style="font-size:0.69rem;padding:4px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">💿 ${a}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="studio-card">
+          <div class="kicker"><span>🌿 血脉亲戚（灵感来源 &amp; 衍生进化）</span><span>点击飞向节点</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${g.parents.map(p => `
+              <button class="lineage-card" onclick="selectGenre('${p.id}')">
+                <div style="font-size:0.74rem;font-weight:700;display:flex;justify-content:space-between;">
+                  <span>← 灵感来源：${GENRE_MAP[p.id].name}</span>
+                  <span class="font-mono" style="color:#E09F3E;">${GENRE_MAP[p.id].year}</span>
+                </div>
+                <div style="font-size:0.69rem;color:var(--muted);margin-top:2px;">好玩变化：${p.mutation}</div>
+              </button>
+            `).join('')}
+            ${g.children.map(c => `
+              <button class="lineage-card" onclick="selectGenre('${c.id}')">
+                <div style="font-size:0.74rem;font-weight:700;display:flex;justify-content:space-between;">
+                  <span>→ 衍生进化：${GENRE_MAP[c.id].name}</span>
+                  <span class="font-mono" style="color:var(--accent-2);">${GENRE_MAP[c.id].year}</span>
+                </div>
+                <div style="font-size:0.69rem;color:var(--muted);margin-top:2px;">好玩变化：${c.mutation}</div>
+              </button>
+            `).join('')}
+          </div>
+          ${peers.length ? `
+            <div class="kicker" style="margin-top:6px;"><span>同时代亲戚</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${peers.map(p => `<button class="btn-pill" onclick="selectGenre('${p.id}')">${p.name} (${p.year})</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 8. 全局交互、键盘快捷键 (Space / A-K / Esc) 与导览漫游
+     * ============================================================================
+     */
+    function hitTestNode(sx, sy) {
+      const wx = (sx - state.panX) / state.zoom, wy = (sy - state.panY) / state.zoom;
+      const hitR = 20 / state.zoom;
+      for (let i = GENRES.length - 1; i >= 0; i--) {
+        const g = GENRES[i], p = state.nodePos[g.id];
+        if (Math.hypot(wx - p.x, wy - p.y) <= hitR) return g.id;
+      }
+      return null;
+    }
+
+    function stopAutoTour() {
+      if (state.autoTourTimer) { clearInterval(state.autoTourTimer); state.autoTourTimer = null; }
+      const btn = document.getElementById('tourAuto');
+      if (btn) { btn.textContent = '▶ 自动漫游'; btn.classList.remove('active'); }
+    }
+
+    function renderTourHud() {
+      const hud = document.getElementById('tourHud');
+      if (!state.activeRoute) { hud.classList.remove('active'); stopAutoTour(); return; }
+      const r = ROUTES[state.activeRoute];
+      hud.classList.add('active');
+      document.getElementById('tourTitle').textContent = r.title;
+      document.getElementById('tourSteps').innerHTML = r.steps.map((id, i) => `
+        <button class="tour-chip ${i === state.routeIdx ? 'current' : ''}" onclick="selectGenre('${id}')">${i + 1}. ${GENRE_MAP[id].name}</button>
+        ${i < r.steps.length - 1 ? '<span style="color:var(--muted);font-size:0.65rem;">→</span>' : ''}
+      `).join('');
+    }
+
+    function initInteractions() {
+      // 家族图例
+      const legend = document.getElementById('legendHud');
+      legend.innerHTML = `<button class="fam-chip active" data-fam="all">全部 (${GENRES.length})</button>` +
+        Object.entries(FAMILIES).map(([k, f]) => `
+          <button class="fam-chip" data-fam="${k}"><span class="fam-dot" style="background:${f.color};"></span>${f.name}</button>
+        `).join('') + `<span class="map-hint">滚轮缩放 · 拖拽漫游 · 点击流派即刻开玩</span>`;
+
+      legend.querySelectorAll('.fam-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.familyFilter = btn.dataset.fam;
+          legend.querySelectorAll('.fam-chip').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('dismissOnboard').addEventListener('click', () => {
+        document.getElementById('onboardChip').classList.add('hidden');
+      });
+
+      // 4 维 Y 轴切换
+      document.querySelectorAll('.axis-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.axis = btn.dataset.axis;
+          document.querySelectorAll('.axis-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('yPoleTop').textContent = AXIS_META[state.axis].top;
+          document.getElementById('yPoleBottom').textContent = AXIS_META[state.axis].bottom;
+        });
+      });
+
+      // 粒子强度循环
+      const pModes = [['vivid', '粒子：强律动'], ['subtle', '粒子：柔和'], ['minimal', '粒子：静止']];
+      let pmIdx = 0;
+      document.getElementById('particleModeBtn').addEventListener('click', e => {
+        pmIdx = (pmIdx + 1) % pModes.length;
+        atmosphere.mode = pModes[pmIdx][0];
+        e.target.textContent = pModes[pmIdx][1];
+        e.target.classList.toggle('active', atmosphere.mode !== 'minimal');
+      });
+
+      // 主题跟随开关
+      document.getElementById('themeSyncBtn').addEventListener('click', e => {
+        state.themeSync = !state.themeSync;
+        e.target.classList.toggle('active', state.themeSync);
+        e.target.textContent = state.themeSync ? '主题：跟随曲风' : '主题：纸本固定';
+        const g = state.selectedId ? GENRE_MAP[state.selectedId] : null;
+        applyTheme(g ? g.theme : 'ecm');
+      });
+
+      // 地图拖拽 & 滚轮缩放
+      let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      mapCanvas.addEventListener('mousedown', e => {
+        dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
+        ox = state.targetPanX; oy = state.targetPanY;
+      });
+      window.addEventListener('mousemove', e => {
+        const rect = mapCanvas.getBoundingClientRect();
+        if (dragging) {
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          state.targetPanX = ox + dx; state.targetPanY = oy + dy;
+          clampTargetCamera();
+        } else if (e.target === mapCanvas) {
+          const hid = hitTestNode(e.clientX - rect.left, e.clientY - rect.top);
+          state.hoveredId = hid;
+          mapStage.style.cursor = hid ? 'pointer' : 'grab';
+        }
+      });
+      window.addEventListener('mouseup', e => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          const rect = mapCanvas.getBoundingClientRect();
+          const cid = hitTestNode(e.clientX - rect.left, e.clientY - rect.top);
+          if (cid) selectGenre(cid);
+        }
+      });
+      mapCanvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = mapCanvas.getBoundingClientRect();
+        zoomAtPoint(e.deltaY < 0 ? 1.14 : 0.87, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      // 缩略雷达交互
+      const mmBox = document.getElementById('minimapBox');
+      let mmDrag = false;
+      function jumpMM(e) {
+        const rect = mmBox.getBoundingClientRect();
+        const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+        const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+        state.targetPanX = state.stageW / 2 - wx * state.targetZoom;
+        state.targetPanY = state.stageH / 2 - wy * state.targetZoom;
+        clampTargetCamera();
+      }
+      mmBox.addEventListener('mousedown', e => { mmDrag = true; jumpMM(e); });
+      window.addEventListener('mousemove', e => { if (mmDrag) jumpMM(e); });
+      window.addEventListener('mouseup', () => { mmDrag = false; });
+
+      document.getElementById('camIn').addEventListener('click', () => zoomAtPoint(1.26, state.stageW / 2, state.stageH / 2));
+      document.getElementById('camOut').addEventListener('click', () => zoomAtPoint(0.78, state.stageW / 2, state.stageH / 2));
+      document.getElementById('camFit').addEventListener('click', () => fitAll(false));
+      document.getElementById('camFocus').addEventListener('click', () => {
+        if (state.selectedId) focusNode(state.selectedId, 1.25);
+        else fitAll(false);
+      });
+
+      // 搜索
+      const sInput = document.getElementById('searchInput'), sDrop = document.getElementById('searchDrop');
+      sInput.addEventListener('input', () => {
+        const q = sInput.value.trim().toLowerCase();
+        if (!q) { sDrop.classList.remove('open'); return; }
+        const list = GENRES.filter(g => g.name.toLowerCase().includes(q) || g.en.toLowerCase().includes(q)).slice(0, 8);
+        sDrop.innerHTML = list.length
+          ? list.map(g => `<button class="search-item" onclick="selectGenre('${g.id}');document.getElementById('searchDrop').classList.remove('open');document.getElementById('searchInput').value='';"><span><strong>${g.name}</strong> <span style="color:var(--muted);font-size:0.65rem;">${g.en}</span></span><span class="font-mono" style="font-size:0.62rem;color:var(--muted);">${g.year}</span></button>`).join('')
+          : `<div style="padding:9px 11px;font-size:0.72rem;color:var(--muted);">未找到匹配流派</div>`;
+        sDrop.classList.add('open');
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) sDrop.classList.remove('open'); });
+
+      // 6 条路线 + 自动漫游
+      document.getElementById('routeSelect').addEventListener('change', e => {
+        const k = e.target.value;
+        stopAutoTour();
+        state.activeRoute = k || null; state.routeIdx = 0;
+        renderTourHud();
+        if (k) selectGenre(ROUTES[k].steps[0]);
+      });
+      document.getElementById('tourPrev').addEventListener('click', () => {
+        if (!state.activeRoute) return;
+        const st = ROUTES[state.activeRoute].steps;
+        state.routeIdx = (state.routeIdx - 1 + st.length) % st.length;
+        selectGenre(st[state.routeIdx]);
+      });
+      document.getElementById('tourNext').addEventListener('click', () => {
+        if (!state.activeRoute) return;
+        const st = ROUTES[state.activeRoute].steps;
+        state.routeIdx = (state.routeIdx + 1) % st.length;
+        selectGenre(st[state.routeIdx]);
+      });
+      document.getElementById('tourAuto').addEventListener('click', e => {
+        if (!state.activeRoute) return;
+        if (state.autoTourTimer) { stopAutoTour(); return; }
+        e.target.textContent = '⏸ 停止漫游'; e.target.classList.add('active');
+        if (!engine.isPlaying) engine.start();
+        state.autoTourTimer = setInterval(() => {
+          const st = ROUTES[state.activeRoute].steps;
+          state.routeIdx = (state.routeIdx + 1) % st.length;
+          selectGenre(st[state.routeIdx]);
+        }, 5500);
+      });
+      document.getElementById('tourClose').addEventListener('click', () => {
+        state.activeRoute = null; document.getElementById('routeSelect').value = ''; renderTourHud();
+      });
+
+      // 听感密码实验室 Modal
+      const labModal = document.getElementById('labModal');
+      document.getElementById('openLabBtn').addEventListener('click', () => {
+        if (engine.isPlaying && !engine.demoMode) { engine.stop(); if (state.selectedId) renderInspector(GENRE_MAP[state.selectedId]); }
+        labModal.classList.add('open');
+      });
+      const closeLab = () => {
+        labModal.classList.remove('open');
+        if (engine.demoMode) engine.stop();
+        document.querySelectorAll('.ab-btn').forEach(b => b.classList.remove('playing'));
+      };
+      document.getElementById('closeLabBtn').addEventListener('click', closeLab);
+      labModal.addEventListener('click', e => { if (e.target === labModal) closeLab(); });
+      document.querySelectorAll('.ab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const playing = engine.playDemo(btn.dataset.demo);
+          document.querySelectorAll('.ab-btn').forEach(b => b.classList.remove('playing'));
+          if (playing) btn.classList.add('playing');
+        });
+      });
+
+      // 键盘快捷键：Space 播放/暂停, A-K 弹奏触控垫, Esc 关闭弹窗
+      window.addEventListener('keydown', e => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (e.code === 'Escape') { closeLab(); return; }
+        if (e.code === 'Space' && state.selectedId) {
+          e.preventDefault();
+          if (engine.isPlaying && !engine.demoMode) engine.stop();
+          else engine.start();
+          renderInspector(GENRE_MAP[state.selectedId]);
+          return;
+        }
+        const k = e.key.toUpperCase();
+        const padIdx = PAD_KEYS.indexOf(k);
+        if (padIdx !== -1 && state.selectedId && !e.repeat) {
+          triggerPad(padIdx);
+        }
+      });
+    }
+
+    window.onload = function () {
+      initInteractions();
+      stageObserver.observe(mapStage);
+      state.stageW = mapStage.clientWidth || window.innerWidth;
+      state.stageH = mapStage.clientHeight || (window.innerHeight - 54);
+      atmosphere.resize(state.stageW, state.stageH);
+      fitAll(true);
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
